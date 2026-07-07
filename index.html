@@ -422,17 +422,9 @@
         }
 
         .card-price {
-            font-size: 1.4rem;
-            font-weight: 700;
+            font-size: 1rem;
+            font-weight: 600;
             color: var(--primary);
-            position: relative;
-        }
-
-        .card-price::before {
-            content: '¥';
-            font-size: 0.8em;
-            font-weight: 500;
-            margin-right: 2px;
         }
 
         .add-button {
@@ -727,16 +719,9 @@
         }
 
         .total-amount {
-            font-size: 1.8rem;
+            font-size: 1.5rem;
             font-weight: 700;
             color: var(--primary);
-        }
-
-        .total-amount::before {
-            content: '¥';
-            font-size: 0.6em;
-            font-weight: 500;
-            margin-right: 2px;
         }
 
         .checkout-btn {
@@ -1171,37 +1156,38 @@
 
         @media (max-width: 640px) {
             .app-container {
-                padding: 0 12px;
+                padding: 0 16px;
                 padding-bottom: 100px;
             }
 
             header {
-                padding: 36px 20px 32px;
-                margin-left: -12px;
-                margin-right: -12px;
+                padding: 28px 16px 24px;
+                margin-left: -16px;
+                margin-right: -16px;
                 border-radius: 0 0 var(--radius-xl) var(--radius-xl);
             }
 
             header h1 {
-                font-size: 1.7rem;
+                font-size: 1.5rem;
+                line-height: 1.4;
             }
 
             header p {
-                font-size: 0.85rem;
+                font-size: 0.8rem;
             }
 
             .header-icon {
-                font-size: 36px;
+                font-size: 32px;
             }
 
             .tab-nav {
                 gap: 8px;
-                margin-bottom: 20px;
+                margin-bottom: 16px;
             }
 
             .tab-btn {
-                padding: 12px 16px;
-                font-size: 0.9rem;
+                padding: 10px 14px;
+                font-size: 0.85rem;
                 border-radius: var(--radius-md);
             }
 
@@ -1210,74 +1196,82 @@
             }
 
             .menu-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 12px;
+                grid-template-columns: 1fr;
+                gap: 16px;
             }
 
             .card-image-wrapper {
-                height: 130px;
+                height: 200px;
             }
 
             .card-content {
-                padding: 12px;
+                padding: 16px;
             }
 
             .card-title {
-                font-size: 0.95rem;
-                margin-bottom: 6px;
+                font-size: 1.1rem;
+                margin-bottom: 8px;
             }
 
             .card-desc {
-                font-size: 0.75rem;
-                margin-bottom: 12px;
+                font-size: 0.85rem;
+                margin-bottom: 14px;
                 -webkit-line-clamp: 2;
             }
 
             .card-price {
-                font-size: 1.1rem;
-            }
-
-            .add-button {
-                width: 36px;
-                height: 36px;
                 font-size: 1.2rem;
             }
 
+            .add-button {
+                width: 40px;
+                height: 40px;
+                font-size: 1.4rem;
+            }
+
             .card-badge {
-                top: 8px;
-                left: 8px;
+                top: 10px;
+                left: 10px;
+                padding: 5px 12px;
+                font-size: 0.75rem;
+            }
+
+            .card-hot {
+                top: 10px;
+                right: 10px;
                 padding: 4px 10px;
                 font-size: 0.7rem;
             }
 
             .category-chip {
-                padding: 8px 16px;
-                font-size: 0.82rem;
+                padding: 8px 14px;
+                font-size: 0.8rem;
             }
 
             .section-title {
-                font-size: 1.05rem;
+                font-size: 1.1rem;
+                margin-bottom: 12px;
             }
 
             .fab-btn {
-                width: 58px;
-                height: 58px;
-                font-size: 1.5rem;
+                width: 56px;
+                height: 56px;
+                font-size: 1.4rem;
             }
 
             .mobile-cart-fab {
                 bottom: 16px;
                 right: 16px;
             }
-        }
 
-        @media (max-width: 400px) {
-            .menu-grid {
-                grid-template-columns: 1fr;
+            .order-modal-content {
+                max-width: 100%;
+                margin: 0 12px;
+                max-height: 85vh;
             }
 
-            .card-image-wrapper {
-                height: 160px;
+            .mobile-cart-drawer {
+                max-height: 75vh;
             }
         }
     </style>
@@ -1456,41 +1450,77 @@
 
     <script>
         const foodItems = [
-            { id: 1, name: '红烧肉', desc: '精选五花肉，慢炖入味，肥而不腻，入口即化', price: 48, category: 'meat', hot: true, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20braised%20pork%20belly%20hong%20shao%20rou%20delicious%20food%20photography%20dark%20sauce%20glistening&image_size=square_hd' },
-            { id: 2, name: '糖醋排骨', desc: '酸甜可口，外酥里嫩，经典开胃下饭菜', price: 42, category: 'meat', hot: true, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20sweet%20and%20sour%20pork%20ribs%20tang%20cu%20pai%20gu%20delicious%20food%20photography%20glazed&image_size=square_hd' },
-            { id: 3, name: '蒜蓉西兰花', desc: '清脆爽口，营养丰富，清淡健康', price: 22, category: 'vegetable', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20garlic%20broccoli%20vegetable%20dish%20delicious%20food%20photography%20green%20fresh&image_size=square_hd' },
-            { id: 4, name: '清蒸鲈鱼', desc: '新鲜鲈鱼，清蒸保留原汁原味，鲜嫩无比', price: 68, category: 'seafood', hot: true, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20steamed%20sea%20bass%20fish%20qing%20zheng%20lu%20yu%20delicious%20food%20photography%20scallion%20ginger&image_size=square_hd' },
-            { id: 5, name: '番茄炒蛋', desc: '家常经典，酸甜开胃，下饭神器', price: 18, category: 'vegetable', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20tomato%20scrambled%20eggs%20fan%20qie%20chao%20dan%20delicious%20food%20photography%20colorful&image_size=square_hd' },
-            { id: 6, name: '麻婆豆腐', desc: '麻辣鲜香，嫩滑入味，川菜经典', price: 26, category: 'vegetable', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20mapo%20tofu%20spicy%20sichuan%20dish%20delicious%20food%20photography%20red%20chili%20minced%20pork&image_size=square_hd' },
-            { id: 7, name: '可乐鸡翅', desc: '可乐入味，香甜软糯，色泽诱人', price: 38, category: 'meat', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20cola%20chicken%20wings%20ke%20le%20ji%20chi%20delicious%20food%20photography%20brown%20glazed&image_size=square_hd' },
-            { id: 8, name: '宫保鸡丁', desc: '鸡肉嫩滑，花生酥脆，微辣开胃', price: 36, category: 'meat', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20kung%20pao%20chicken%20gong%20bao%20ji%20ding%20delicious%20food%20photography%20peanuts%20dried%20chili&image_size=square_hd' },
-            { id: 9, name: '酸辣土豆丝', desc: '酸辣爽脆，快手家常菜，下饭必备', price: 16, category: 'vegetable', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20sour%20spicy%20shredded%20potato%20suan%20la%20tu%20dou%20si%20delicious%20food%20photography%20crisp&image_size=square_hd' },
-            { id: 10, name: '虾仁炒蛋', desc: '鲜嫩虾仁配滑蛋，营养美味', price: 32, category: 'seafood', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20shrimp%20scrambled%20eggs%20xia%20ren%20chao%20dan%20delicious%20food%20photography%20fluffy%20golden&image_size=square_hd' },
-            { id: 11, name: '玉米排骨汤', desc: '清甜玉米配排骨，暖胃暖心', price: 45, category: 'soup', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20corn%20pork%20rib%20soup%20yu%20mi%20pai%20gu%20tang%20delicious%20food%20photography%20clear%20broth&image_size=square_hd' },
-            { id: 12, name: '扬州炒饭', desc: '粒粒分明，配料丰富，经典主食', price: 28, category: 'staple', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20yangzhou%20fried%20rice%20yang%20zhou%20chao%20fan%20delicious%20food%20photography%20egg%20shrimp%20ham&image_size=square_hd' },
-            { id: 13, name: '炸酱面', desc: '浓郁炸酱配手工面，北方经典', price: 22, category: 'staple', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20zhajiang%20noodles%20zha%20jiang%20mian%20delicious%20food%20photography%20black%20bean%20sauce%20cucumber&image_size=square_hd' },
-            { id: 14, name: '蒜蓉粉丝蒸扇贝', desc: '新鲜扇贝配粉丝，蒜香四溢', price: 58, category: 'seafood', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20steamed%20scallops%20with%20garlic%20and%20vermicelli%20delicious%20food%20photography%20seafood&image_size=square_hd' },
-            { id: 15, name: '冬瓜海带排骨汤', desc: '清热解暑，鲜而不腻，营养丰富', price: 40, category: 'soup', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20winter%20melon%20kelp%20pork%20rib%20soup%20delicious%20food%20photography%20light%20healthy&image_size=square_hd' },
-            { id: 16, name: '干煸四季豆', desc: '香脆入味，微微辣，下饭好菜', price: 24, category: 'vegetable', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20dry%20fried%20string%20beans%20gan%20bian%20si%20ji%20dou%20delicious%20food%20photography%20spicy%20minced%20pork&image_size=square_hd' }
+            { id: 1, name: '红烧肉', desc: '精选五花肉，慢炖入味，肥而不腻，入口即化', price: 0, category: 'meat', hot: true, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20braised%20pork%20belly%20hong%20shao%20rou%20delicious%20food%20photography%20dark%20sauce%20glistening&image_size=square_hd' },
+            { id: 2, name: '糖醋排骨', desc: '酸甜可口，外酥里嫩，经典开胃下饭菜', price: 0, category: 'meat', hot: true, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20sweet%20and%20sour%20pork%20ribs%20tang%20cu%20pai%20gu%20delicious%20food%20photography%20glazed&image_size=square_hd' },
+            { id: 3, name: '蒜蓉西兰花', desc: '清脆爽口，营养丰富，清淡健康', price: 0, category: 'vegetable', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20garlic%20broccoli%20vegetable%20dish%20delicious%20food%20photography%20green%20fresh&image_size=square_hd' },
+            { id: 4, name: '清蒸鲈鱼', desc: '新鲜鲈鱼，清蒸保留原汁原味，鲜嫩无比', price: 0, category: 'seafood', hot: true, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20steamed%20sea%20bass%20fish%20qing%20zheng%20lu%20yu%20delicious%20food%20photography%20scallion%20ginger&image_size=square_hd' },
+            { id: 5, name: '番茄炒蛋', desc: '家常经典，酸甜开胃，下饭神器', price: 0, category: 'vegetable', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20tomato%20scrambled%20eggs%20fan%20qie%20chao%20dan%20delicious%20food%20photography%20colorful&image_size=square_hd' },
+            { id: 6, name: '麻婆豆腐', desc: '麻辣鲜香，嫩滑入味，川菜经典', price: 0, category: 'vegetable', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20mapo%20tofu%20spicy%20sichuan%20dish%20delicious%20food%20photography%20red%20chili%20minced%20pork&image_size=square_hd' },
+            { id: 7, name: '可乐鸡翅', desc: '可乐入味，香甜软糯，色泽诱人', price: 0, category: 'meat', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20cola%20chicken%20wings%20ke%20le%20ji%20chi%20delicious%20food%20photography%20brown%20glazed&image_size=square_hd' },
+            { id: 8, name: '宫保鸡丁', desc: '鸡肉嫩滑，花生酥脆，微辣开胃', price: 0, category: 'meat', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20kung%20pao%20chicken%20gong%20bao%20ji%20ding%20delicious%20food%20photography%20peanuts%20dried%20chili&image_size=square_hd' },
+            { id: 9, name: '酸辣土豆丝', desc: '酸辣爽脆，快手家常菜，下饭必备', price: 0, category: 'vegetable', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20sour%20spicy%20shredded%20potato%20suan%20la%20tu%20dou%20si%20delicious%20food%20photography%20crisp&image_size=square_hd' },
+            { id: 10, name: '虾仁炒蛋', desc: '鲜嫩虾仁配滑蛋，营养美味', price: 0, category: 'seafood', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20shrimp%20scrambled%20eggs%20xia%20ren%20chao%20dan%20delicious%20food%20photography%20fluffy%20golden&image_size=square_hd' },
+            { id: 11, name: '玉米排骨汤', desc: '清甜玉米配排骨，暖胃暖心', price: 0, category: 'soup', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20corn%20pork%20rib%20soup%20yu%20mi%20pai%20gu%20tang%20delicious%20food%20photography%20clear%20broth&image_size=square_hd' },
+            { id: 12, name: '扬州炒饭', desc: '粒粒分明，配料丰富，经典主食', price: 0, category: 'staple', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20yangzhou%20fried%20rice%20yang%20zhou%20chao%20fan%20delicious%20food%20photography%20egg%20shrimp%20ham&image_size=square_hd' },
+            { id: 13, name: '炸酱面', desc: '浓郁炸酱配手工面，北方经典', price: 0, category: 'staple', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20zhajiang%20noodles%20zha%20jiang%20mian%20delicious%20food%20photography%20black%20bean%20sauce%20cucumber&image_size=square_hd' },
+            { id: 14, name: '蒜蓉粉丝蒸扇贝', desc: '新鲜扇贝配粉丝，蒜香四溢', price: 0, category: 'seafood', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20steamed%20scallops%20with%20garlic%20and%20vermicelli%20delicious%20food%20photography%20seafood&image_size=square_hd' },
+            { id: 15, name: '冬瓜海带排骨汤', desc: '清热解暑，鲜而不腻，营养丰富', price: 0, category: 'soup', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20winter%20melon%20kelp%20pork%20rib%20soup%20delicious%20food%20photography%20light%20healthy&image_size=square_hd' },
+            { id: 16, name: '干煸四季豆', desc: '香脆入味，微微辣，下饭好菜', price: 0, category: 'vegetable', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20dry%20fried%20string%20beans%20gan%20bian%20si%20ji%20dou%20delicious%20food%20photography%20spicy%20minced%20pork&image_size=square_hd' },
+            { id: 17, name: '水煮牛肉', desc: '牛肉嫩滑，麻辣鲜香，川菜招牌', price: 0, category: 'meat', hot: true, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20Sichuan%20boiled%20beef%20shui%20zhu%20niu%20rou%20spicy%20red%20oil%20delicious%20food%20photography&image_size=square_hd' },
+            { id: 18, name: '香煎三文鱼', desc: '外酥里嫩，营养丰富，搭配柠檬汁', price: 0, category: 'seafood', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=pan%20seared%20salmon%20fillet%20lemon%20garnish%20delicious%20food%20photography%20golden%20crispy%20skin&image_size=square_hd' },
+            { id: 19, name: '手撕包菜', desc: '脆嫩爽口，微辣开胃，下饭神器', price: 0, category: 'vegetable', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20hand%20torn%20cabbage%20stir%20fry%20spicy%20delicious%20food%20photography%20wok&image_size=square_hd' },
+            { id: 20, name: '叉烧肉', desc: '蜜汁叉烧，外焦里嫩，广式经典', price: 0, category: 'meat', hot: true, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20char%20siu%20bbq%20pork%20cha%20shao%20rou%20glazed%20red%20delicious%20food%20photography&image_size=square_hd' },
+            { id: 21, name: '皮蛋瘦肉粥', desc: '绵密香滑，暖胃养人，经典粤式粥品', price: 0, category: 'soup', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20century%20egg%20congee%20pi%20dan%20shou%20rou%20zhou%20delicious%20food%20photography%20creamy&image_size=square_hd' },
+            { id: 22, name: '蚝油生菜', desc: '鲜嫩脆爽，蚝香浓郁，快手素菜', price: 0, category: 'vegetable', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20oyster%20sauce%20lettuce%20hao%20you%20sheng%20cai%20delicious%20food%20photography%20green%20fresh&image_size=square_hd' },
+            { id: 23, name: '红烧带鱼', desc: '鱼肉鲜嫩，酱汁浓郁，连骨头都酥香', price: 0, category: 'seafood', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20braised%20hairtail%20fish%20hong%20shao%20dai%20yu%20delicious%20food%20photography%20brown%20sauce&image_size=square_hd' },
+            { id: 24, name: '蒜泥白肉', desc: '薄如蝉翼，蒜香浓郁，川菜凉菜经典', price: 0, category: 'meat', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20sliced%20pork%20belly%20with%20garlic%20sauce%20suan%20ni%20bai%20rou%20delicious%20food%20photography&image_size=square_hd' },
+            { id: 25, name: '韭菜炒鸡蛋', desc: '韭菜鲜香，鸡蛋嫩滑，经典快手菜', price: 0, category: 'vegetable', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20chives%20scrambled%20eggs%20jiu%20cai%20chao%20ji%20dan%20delicious%20food%20photography%20green%20yellow&image_size=square_hd' },
+            { id: 26, name: '酸菜鱼', desc: '酸爽开胃，鱼片滑嫩，汤鲜味美', price: 0, category: 'seafood', hot: true, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20fish%20with%20pickled%20cabbage%20suan%20cai%20yu%20delicious%20food%20photography%20sour%20soup&image_size=square_hd' },
+            { id: 27, name: '蛋炒饭', desc: '粒粒金黄，蛋香四溢，最简单的幸福', price: 0, category: 'staple', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20egg%20fried%20rice%20dan%20chao%20fan%20delicious%20food%20photography%20golden%20fluffy&image_size=square_hd' },
+            { id: 28, name: '糖醋里脊', desc: '外酥里嫩，酸甜适口，老少皆宜', price: 0, category: 'meat', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20sweet%20and%20sour%20pork%20tenderloin%20tang%20cu%20li%20ji%20delicious%20food%20photography%20golden&image_size=square_hd' },
+            { id: 29, name: '白灼虾', desc: '保留虾的鲜甜原味，蘸料更是点睛之笔', price: 0, category: 'seafood', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20blanched%20shrimp%20bai%20zhuo%20xia%20delicious%20food%20photography%20red%20fresh%20soy%20sauce%20dip&image_size=square_hd' },
+            { id: 30, name: '红烧茄子', desc: '软烂入味，酱香浓郁，下饭一绝', price: 0, category: 'vegetable', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20braised%20eggplant%20hong%20shao%20qie%20zi%20delicious%20food%20photography%20soft%20brown%20sauce&image_size=square_hd' },
+            { id: 31, name: '小鸡炖蘑菇', desc: '鸡肉鲜美，蘑菇香醇，东北经典', price: 0, category: 'meat', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20chicken%20stew%20with%20mushroom%20xiao%20ji%20dun%20mo%20gu%20delicious%20food%20photography%20hot%20pot&image_size=square_hd' },
+            { id: 32, name: '紫菜蛋花汤', desc: '清淡鲜美，营养丰富，家常必备汤品', price: 0, category: 'soup', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20seaweed%20egg%20drop%20soup%20zi%20cai%20dan%20hua%20tang%20delicious%20food%20photography%20clear&image_size=square_hd' },
+            { id: 33, name: '葱油拌面', desc: '葱香四溢，面条劲道，简单却不平凡', price: 0, category: 'staple', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20scallion%20oil%20noodles%20cong%20you%20ban%20mian%20delicious%20food%20photography%20green%20onion&image_size=square_hd' },
+            { id: 34, name: '蒜蓉蒸虾', desc: '鲜虾配蒜蓉，简单蒸制保留原汁原味', price: 0, category: 'seafood', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20garlic%20steamed%20shrimp%20suan%20rong%20zheng%20xia%20delicious%20food%20photography%20red%20garlic&image_size=square_hd' },
+            { id: 35, name: '回锅肉', desc: '肥瘦相间，麻辣鲜香，川菜之魂', price: 0, category: 'meat', hot: true, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20twice%20cooked%20pork%20hui%20guo%20rou%20delicious%20food%20photography%20spicy%20red%20pepper&image_size=square_hd' },
+            { id: 36, name: '凉拌黄瓜', desc: '清爽解腻，蒜香微辣，夏日开胃凉菜', price: 0, category: 'vegetable', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20smashed%20cucumber%20salad%20liang%20ban%20huang%20gua%20delicious%20food%20photography%20green%20garlic&image_size=square_hd' },
+            { id: 37, name: '罗宋汤', desc: '酸甜开胃，蔬菜丰富，西式中式完美融合', price: 0, category: 'soup', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20borscht%20soup%20luo%20song%20tang%20delicious%20food%20photography%20red%20tomato%20vegetables&image_size=square_hd' },
+            { id: 38, name: '蛋包饭', desc: '金黄蛋皮包覆炒饭，颜值与美味并存', price: 0, category: 'staple', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Japanese%20omelette%20rice%20omurice%20dan%20bao%20fan%20delicious%20food%20photography%20golden%20egg%20ketchup&image_size=square_hd' },
+            { id: 39, name: '蒜蓉蒸排骨', desc: '排骨鲜嫩多汁，蒜香浓郁，蒸制更健康', price: 0, category: 'meat', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20garlic%20steamed%20pork%20ribs%20suan%20rong%20zheng%20pai%20gu%20delicious%20food%20photography%20white%20plate&image_size=square_hd' },
+            { id: 40, name: '香辣蟹', desc: '蟹肉鲜美，香辣过瘾，聚餐必备硬菜', price: 0, category: 'seafood', hot: true, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20spicy%20crab%20xiang%20la%20xie%20delicious%20food%20photography%20red%20chili%20garlic&image_size=square_hd' }
         ];
 
         const drinkItems = [
-            { id: 101, name: '莫吉托', desc: '清新薄荷配青柠，夏日清凉首选', price: 38, category: 'classic', hot: true, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mojito%20cocktail%20with%20mint%20and%20lime%20fresh%20summer%20drink%20high%20ball%20glass%20ice%20bartender&image_size=square_hd' },
-            { id: 102, name: '玛格丽特', desc: '龙舌兰配橙皮利口酒，经典口感', price: 42, category: 'classic', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Margarita%20cocktail%20with%20salt%20rim%20tequila%20classic%20drink%20martini%20glass%20lime&image_size=square_hd' },
-            { id: 103, name: '大都会', desc: '伏特加配蔓越莓，优雅粉红', price: 40, category: 'classic', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Cosmopolitan%20cocktail%20pink%20elegant%20vodka%20cranberry%20martini%20glass%20luxury%20bar&image_size=square_hd' },
-            { id: 104, name: '长岛冰茶', desc: '多种烈酒混合，口感丰富层次分明', price: 45, category: 'classic', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Long%20Island%20Iced%20Tea%20cocktail%20multiple%20spirits%20mixed%20drink%20high%20ball%20glass%20lemon&image_size=square_hd' },
-            { id: 105, name: '草莓Daiquiri', desc: '新鲜草莓配朗姆酒，甜蜜果香', price: 36, category: 'fruit', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Strawberry%20Daiquiri%20cocktail%20pink%20fresh%20strawberry%20rum%20frozen%20garnish&image_size=square_hd' },
-            { id: 106, name: '芒果玛格丽特', desc: '香甜芒果配龙舌兰，热带风情', price: 40, category: 'fruit', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mango%20Margarita%20cocktail%20tropical%20mango%20tequila%20yellow%20orange%20garnish&image_size=square_hd' },
-            { id: 107, name: '西瓜清凉特调', desc: '清爽西瓜配伏特加，解暑佳品', price: 35, category: 'fruit', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Watermelon%20vodka%20cocktail%20fresh%20summer%20drink%20red%20juicy%20garnish%20mint&image_size=square_hd' },
-            { id: 108, name: '蜜桃乌龙特调', desc: '蜜桃香甜配乌龙茶，茶香酒香融合', price: 38, category: 'fruit', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Peach%20oolong%20tea%20cocktail%20elegant%20asian%20style%20light%20pink%20peach%20garnish&image_size=square_hd' },
-            { id: 109, name: '白俄罗斯', desc: '伏特加配咖啡力娇酒，浓郁香甜', price: 42, category: 'sweet', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=White%20Russian%20cocktail%20vodka%20coffee%20liqueur%20creamy%20old%20fashioned%20glass&image_size=square_hd' },
-            { id: 110, name: '巧克力马天尼', desc: '巧克力利口酒配伏特加，甜蜜丝滑', price: 45, category: 'sweet', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chocolate%20Martini%20cocktail%20rich%20chocolate%20vodka%20elegant%20martini%20glass%20cocoa&image_size=square_hd' },
-            { id: 111, name: '香蕉Daiquiri', desc: '香甜香蕉配朗姆酒，顺滑口感', price: 36, category: 'sweet', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Banana%20Daiquiri%20cocktail%20creamy%20sweet%20rum%20yellow%20banana%20garnish&image_size=square_hd' },
-            { id: 112, name: '蜂蜜柚子气泡', desc: '无酒精，蜂蜜柚子配气泡水', price: 28, category: 'mocktail', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Honey%20grapefruit%20sparkling%20water%20non%20alcoholic%20drink%20refreshing%20citrus%20honey&image_size=square_hd' },
-            { id: 113, name: '荔枝苏打', desc: '无酒精，新鲜荔枝配苏打水', price: 26, category: 'mocktail', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Lychee%20soda%20drink%20fresh%20fruit%20non%20alcoholic%20pink%20bubbly%20summer&image_size=square_hd' },
-            { id: 114, name: '百香果柠檬茶', desc: '无酒精，百香果配柠檬，酸甜清爽', price: 28, category: 'mocktail', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Passion%20fruit%20lemon%20tea%20non%20alcoholic%20fresh%20drink%20yellow%20refreshing&image_size=square_hd' },
-            { id: 115, name: '粉红佳人', desc: '金酒配石榴汁，浪漫粉色', price: 40, category: 'classic', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Pink%20Lady%20cocktail%20romantic%20pink%20gin%20grenadine%20elegant%20martini%20glass%20cherry&image_size=square_hd' },
-            { id: 116, name: '蓝莓爆珠气泡酒', desc: '蓝莓利口酒配气泡酒，口感丰富', price: 42, category: 'fruit', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Blueberry%20sparkling%20wine%20cocktail%20bubbly%20purple%20blueberry%20champagne%20flute&image_size=square_hd' }
+            { id: 101, name: '莫吉托', desc: '清新薄荷配青柠，夏日清凉首选', price: 0, category: 'classic', hot: true, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mojito%20cocktail%20with%20mint%20and%20lime%20fresh%20summer%20drink%20high%20ball%20glass%20ice%20bartender&image_size=square_hd' },
+            { id: 102, name: '玛格丽特', desc: '龙舌兰配橙皮利口酒，经典口感', price: 0, category: 'classic', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Margarita%20cocktail%20with%20salt%20rim%20tequila%20classic%20drink%20martini%20glass%20lime&image_size=square_hd' },
+            { id: 103, name: '大都会', desc: '伏特加配蔓越莓，优雅粉红', price: 0, category: 'classic', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Cosmopolitan%20cocktail%20pink%20elegant%20vodka%20cranberry%20martini%20glass%20luxury%20bar&image_size=square_hd' },
+            { id: 104, name: '长岛冰茶', desc: '多种烈酒混合，口感丰富层次分明', price: 0, category: 'classic', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Long%20Island%20Iced%20Tea%20cocktail%20multiple%20spirits%20mixed%20drink%20high%20ball%20glass%20lemon&image_size=square_hd' },
+            { id: 105, name: '草莓Daiquiri', desc: '新鲜草莓配朗姆酒，甜蜜果香', price: 0, category: 'fruit', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Strawberry%20Daiquiri%20cocktail%20pink%20fresh%20strawberry%20rum%20frozen%20garnish&image_size=square_hd' },
+            { id: 106, name: '芒果玛格丽特', desc: '香甜芒果配龙舌兰，热带风情', price: 0, category: 'fruit', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mango%20Margarita%20cocktail%20tropical%20mango%20tequila%20yellow%20orange%20garnish&image_size=square_hd' },
+            { id: 107, name: '西瓜清凉特调', desc: '清爽西瓜配伏特加，解暑佳品', price: 0, category: 'fruit', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Watermelon%20vodka%20cocktail%20fresh%20summer%20drink%20red%20juicy%20garnish%20mint&image_size=square_hd' },
+            { id: 108, name: '蜜桃乌龙特调', desc: '蜜桃香甜配乌龙茶，茶香酒香融合', price: 0, category: 'fruit', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Peach%20oolong%20tea%20cocktail%20elegant%20asian%20style%20light%20pink%20peach%20garnish&image_size=square_hd' },
+            { id: 109, name: '白俄罗斯', desc: '伏特加配咖啡力娇酒，浓郁香甜', price: 0, category: 'sweet', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=White%20Russian%20cocktail%20vodka%20coffee%20liqueur%20creamy%20old%20fashioned%20glass&image_size=square_hd' },
+            { id: 110, name: '巧克力马天尼', desc: '巧克力利口酒配伏特加，甜蜜丝滑', price: 0, category: 'sweet', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chocolate%20Martini%20cocktail%20rich%20chocolate%20vodka%20elegant%20martini%20glass%20cocoa&image_size=square_hd' },
+            { id: 111, name: '香蕉Daiquiri', desc: '香甜香蕉配朗姆酒，顺滑口感', price: 0, category: 'sweet', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Banana%20Daiquiri%20cocktail%20creamy%20sweet%20rum%20yellow%20banana%20garnish&image_size=square_hd' },
+            { id: 112, name: '蜂蜜柚子气泡', desc: '无酒精，蜂蜜柚子配气泡水', price: 0, category: 'mocktail', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Honey%20grapefruit%20sparkling%20water%20non%20alcoholic%20drink%20refreshing%20citrus%20honey&image_size=square_hd' },
+            { id: 113, name: '荔枝苏打', desc: '无酒精，新鲜荔枝配苏打水', price: 0, category: 'mocktail', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Lychee%20soda%20drink%20fresh%20fruit%20non%20alcoholic%20pink%20bubbly%20summer&image_size=square_hd' },
+            { id: 114, name: '百香果柠檬茶', desc: '无酒精，百香果配柠檬，酸甜清爽', price: 0, category: 'mocktail', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Passion%20fruit%20lemon%20tea%20non%20alcoholic%20fresh%20drink%20yellow%20refreshing&image_size=square_hd' },
+            { id: 115, name: '粉红佳人', desc: '金酒配石榴汁，浪漫粉色', price: 0, category: 'classic', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Pink%20Lady%20cocktail%20romantic%20pink%20gin%20grenadine%20elegant%20martini%20glass%20cherry&image_size=square_hd' },
+            { id: 116, name: '蓝莓爆珠气泡酒', desc: '蓝莓利口酒配气泡酒，口感丰富', price: 0, category: 'fruit', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Blueberry%20sparkling%20wine%20cocktail%20bubbly%20purple%20blueberry%20champagne%20flute&image_size=square_hd' },
+            { id: 117, name: '老式', desc: '威士忌配苦精，经典复古风味', price: 0, category: 'classic', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Old%20Fashioned%20cocktail%20whiskey%20bitters%20orange%20classic%20drink%20old%20fashioned%20glass%20ice&image_size=square_hd' },
+            { id: 118, name: '曼哈顿', desc: '黑麦威士忌配甜味美思，绅士之选', price: 0, category: 'classic', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Manhattan%20cocktail%20rye%20whiskey%20vermouth%20classic%20drink%20martini%20glass%20cherry&image_size=square_hd' },
+            { id: 119, name: '尼格罗尼', desc: '金酒配金巴利，苦甜平衡的经典', price: 0, category: 'classic', hot: true, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Negroni%20cocktail%20gin%20campari%20sweet%20vermouth%20classic%20drink%20old%20fashioned%20glass%20orange&image_size=square_hd' },
+            { id: 120, name: '椰林飘香', desc: '朗姆酒配椰奶菠萝，热带度假风情', price: 0, category: 'fruit', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Pina%20Colada%20cocktail%20rum%20coconut%20pineapple%20tropical%20drink%20hurricane%20glass%20garnish&image_size=square_hd' },
+            { id: 121, name: '青柠金菲士', desc: '金酒配青柠苏打，清爽气泡感', price: 0, category: 'classic', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Gin%20Fizz%20cocktail%20gin%20lime%20soda%20fresh%20drink%20high%20ball%20glass%20bubbles&image_size=square_hd' },
+            { id: 122, name: '血腥玛丽', desc: '伏特加配番茄汁，早午餐经典', price: 0, category: 'classic', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Bloody%20Mary%20cocktail%20vodka%20tomato%20juice%20brunch%20drink%20high%20ball%20glass%20celery&image_size=square_hd' },
+            { id: 123, name: '绿野仙踪', desc: '蜜多丽配伏特加，翠绿梦幻', price: 0, category: 'sweet', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Melon%20Ball%20cocktail%20midori%20vodka%20green%20drink%20martini%20glass%20melon%20garnish&image_size=square_hd' },
+            { id: 124, name: '百香果 Mojito', desc: '百香果配薄荷朗姆，热带清新', price: 0, category: 'fruit', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Passion%20fruit%20mojito%20cocktail%20mint%20rum%20tropical%20drink%20high%20ball%20glass%20fresh&image_size=square_hd' },
+            { id: 125, name: '椰子朗姆特调', desc: '椰香浓郁，丝滑顺口，热带风味', price: 0, category: 'sweet', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Coconut%20rum%20cocktail%20creamy%20white%20tropical%20drink%20hurricane%20glass%20toasted%20coconut&image_size=square_hd' },
+            { id: 126, name: '草莓莫吉托', desc: '草莓配薄荷朗姆，粉嫩少女心', price: 0, category: 'fruit', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Strawberry%20mojito%20cocktail%20pink%20mint%20rum%20fresh%20drink%20high%20ball%20glass%20berries&image_size=square_hd' },
+            { id: 127, name: '薄荷朱利普', desc: '波本威士忌配新鲜薄荷，夏日清凉', price: 0, category: 'classic', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mint%20Julep%20cocktail%20bourbon%20fresh%20mint%20crushed%20ice%20silver%20cup%20southern&image_size=square_hd' },
+            { id: 128, name: '西柚特调', desc: '西柚配气泡水，酸甜微苦，清爽解渴', price: 0, category: 'mocktail', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Grapefruit%20mocktail%20sparkling%20water%20non%20alcoholic%20fresh%20drink%20high%20ball%20glass%20citrus&image_size=square_hd' }
         ];
 
         let cart = [];
@@ -1546,7 +1576,7 @@
                         <h3 class="card-title">${item.name}</h3>
                         <p class="card-desc">${item.desc}</p>
                         <div class="card-footer">
-                            <span class="card-price">${item.price}</span>
+                            <span class="card-price">❤️</span>
                             <button class="add-button" onclick="event.stopPropagation(); addToCart(${item.id}, '${item.id < 100 ? 'food' : 'drinks'}'); rippleEffect(this);">+</button>
                         </div>
                     </div>
@@ -1635,7 +1665,7 @@
                     <img src="${item.image}" alt="${item.name}" class="cart-item-image">
                     <div class="cart-item-info">
                         <div class="cart-item-name">${item.name}</div>
-                        <div class="cart-item-price">¥${item.price} / 份</div>
+                        <div class="cart-item-price" style="display:none;">¥${item.price} / 份</div>
                     </div>
                     <div class="quantity-controls">
                         <button class="qty-btn" onclick="event.stopPropagation(); removeFromCart(${item.id});">−</button>
@@ -1648,9 +1678,8 @@
             document.getElementById('cart-items').innerHTML = cart.length === 0 ? emptyHtml : itemsHtml;
             document.getElementById('drawer-items').innerHTML = cart.length === 0 ? emptyHtml : itemsHtml;
 
-            const summaryDisplay = cart.length === 0 ? 'none' : 'block';
-            document.getElementById('cart-summary').style.display = summaryDisplay;
-            document.getElementById('drawer-summary').style.display = summaryDisplay;
+            document.getElementById('cart-summary').style.display = 'none';
+            document.getElementById('drawer-summary').style.display = 'none';
 
             document.getElementById('cart-count').textContent = cartCount;
             document.getElementById('drawer-count').textContent = cartCount;
@@ -1715,11 +1744,11 @@
                             <div class="order-item-qty">x ${item.quantity} 份</div>
                         </div>
                     </div>
-                    <div class="order-item-price">¥${item.price * item.quantity}</div>
+                    <div class="order-item-price" style="display:none;">¥${item.price * item.quantity}</div>
                 </div>
             `).join('');
 
-            orderTotal.textContent = `¥${totalAmount}`;
+            orderTotal.textContent = `❤️ 满满都是爱`;
             modal.classList.add('show');
         }
 
