@@ -157,6 +157,15 @@
             animation: heartbeat 2s ease-in-out infinite;
         }
 
+        .kitchen-name {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            letter-spacing: 4px;
+            margin-bottom: 4px;
+            font-weight: 400;
+        }
+
         @keyframes heartbeat {
             0%, 100% { transform: scale(1); }
             50% { transform: scale(1.1); }
@@ -1180,6 +1189,12 @@
                 font-size: 32px;
             }
 
+            .kitchen-name {
+                font-size: 1.1rem;
+                letter-spacing: 3px;
+                margin-bottom: 2px;
+            }
+
             .tab-nav {
                 gap: 8px;
                 margin-bottom: 16px;
@@ -1282,6 +1297,7 @@
     <div class="app-container">
         <header>
             <div class="header-content">
+                <div class="kitchen-name">小吴厨房</div>
                 <div class="header-icon">💖</div>
                 <h1>亲爱的，今晚想吃什么？</h1>
                 <p>为你准备了爱心家常菜 · 特调鸡尾酒</p>
