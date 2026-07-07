@@ -33,6 +33,7 @@
             --shadow-sm: 0 2px 8px rgba(255, 107, 138, 0.08);
             --shadow-md: 0 4px 20px rgba(255, 107, 138, 0.12);
             --shadow-lg: 0 8px 30px rgba(255, 107, 138, 0.18);
+            --shadow-xl: 0 12px 40px rgba(255, 107, 138, 0.25);
             --radius-sm: 12px;
             --radius-md: 16px;
             --radius-lg: 24px;
@@ -52,6 +53,179 @@
             position: relative;
         }
 
+        /* ========== 入场动画系统 ========== */
+        @keyframes fadeSlideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heartFloatIn {
+            0% {
+                opacity: 0;
+                transform: translate(50px, -50px) scale(0.3) rotate(-45deg);
+            }
+            60% {
+                opacity: 1;
+                transform: translate(0, 10px) scale(1.2) rotate(5deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+        }
+
+        @keyframes titleGlowIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+                filter: blur(10px);
+            }
+            50% {
+                opacity: 0.5;
+                filter: blur(5px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes cardFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0);
+            }
+            60% {
+                transform: scale(1.1);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes breathe {
+            0%, 100% {
+                box-shadow: 0 4px 15px rgba(255, 107, 138, 0.3);
+            }
+            50% {
+                box-shadow: 0 6px 25px rgba(255, 107, 138, 0.5);
+            }
+        }
+
+        /* 入场动画类 */
+        .animate-title {
+            animation: fadeSlideDown 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+
+        .animate-heart {
+            animation: heartFloatIn 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+        }
+
+        .animate-subtitle {
+            animation: titleGlowIn 0.6s ease-out 0.5s both;
+        }
+
+        .animate-tab-left {
+            animation: slideInLeft 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.7s both;
+        }
+
+        .animate-tab-right {
+            animation: slideInRight 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.85s both;
+        }
+
+        .animate-category {
+            animation: slideInLeft 0.4s ease-out 1s both;
+        }
+
+        .animate-card {
+            animation: cardFadeIn 0.5s ease-out both;
+        }
+
+        /* ========== 飞入动画元素 ========== */
+        @keyframes flyToCart {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+            20% {
+                opacity: 1;
+                transform: translate(30%, -20%) scale(1.5) rotate(15deg);
+            }
+            50% {
+                opacity: 1;
+                transform: translate(60%, 10%) scale(1.2) rotate(-10deg);
+            }
+            80% {
+                opacity: 0.8;
+                transform: translate(90%, -5%) scale(0.8) rotate(5deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(100%, 0) scale(0.3) rotate(0deg);
+            }
+        }
+
+        .fly-heart {
+            position: fixed;
+            z-index: 9999;
+            pointer-events: none;
+            font-size: 24px;
+            animation: flyToCart 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        /* ========== 背景装饰 ========== */
         body::before {
             content: '';
             position: fixed;
@@ -63,6 +237,7 @@
             border-radius: 50%;
             pointer-events: none;
             z-index: 0;
+            animation: bgFloat1 20s ease-in-out infinite;
         }
 
         body::after {
@@ -76,8 +251,20 @@
             border-radius: 50%;
             pointer-events: none;
             z-index: 0;
+            animation: bgFloat2 25s ease-in-out infinite;
         }
 
+        @keyframes bgFloat1 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-30px, 20px); }
+        }
+
+        @keyframes bgFloat2 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(20px, -30px); }
+        }
+
+        /* ========== 浮动爱心 ========== */
         .floating-hearts {
             position: fixed;
             width: 100%;
@@ -93,18 +280,35 @@
             position: absolute;
             font-size: 20px;
             opacity: 0.15;
-            animation: float 15s ease-in-out infinite;
+            animation: heartFloat 15s ease-in-out infinite;
         }
 
-        @keyframes float {
+        .heart.parallax-fast {
+            animation-duration: 10s;
+            opacity: 0.2;
+        }
+
+        .heart.parallax-slow {
+            animation-duration: 25s;
+            opacity: 0.1;
+        }
+
+        @keyframes heartFloat {
             0%, 100% {
-                transform: translateY(0) rotate(0deg);
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            25% {
+                transform: translateY(-15px) rotate(5deg) scale(1.1);
             }
             50% {
-                transform: translateY(-30px) rotate(10deg);
+                transform: translateY(-30px) rotate(10deg) scale(1.05);
+            }
+            75% {
+                transform: translateY(-20px) rotate(-5deg) scale(1.15);
             }
         }
 
+        /* ========== 容器 ========== */
         .app-container {
             position: relative;
             z-index: 1;
@@ -114,6 +318,7 @@
             padding-bottom: 100px;
         }
 
+        /* ========== Header ========== */
         header {
             position: relative;
             padding: 48px 24px 40px;
@@ -122,6 +327,7 @@
             overflow: hidden;
             border-radius: 0 0 var(--radius-xl) var(--radius-xl);
             background: linear-gradient(135deg, #ff6b8a 0%, #ff8fa3 50%, #ffa751 100%);
+            transform-origin: center top;
         }
 
         header::before {
@@ -133,6 +339,7 @@
             height: 300px;
             background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
             border-radius: 50%;
+            animation: headerGlow 8s ease-in-out infinite;
         }
 
         header::after {
@@ -144,6 +351,12 @@
             height: 200px;
             background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
             border-radius: 50%;
+            animation: headerGlow 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes headerGlow {
+            0%, 100% { transform: scale(1); opacity: 0.2; }
+            50% { transform: scale(1.2); opacity: 0.3; }
         }
 
         .header-content {
@@ -154,7 +367,14 @@
         .header-icon {
             font-size: 48px;
             margin-bottom: 8px;
+            display: inline-block;
             animation: heartbeat 2s ease-in-out infinite;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .header-icon:hover {
+            transform: scale(1.3);
         }
 
         .kitchen-name {
@@ -164,11 +384,15 @@
             letter-spacing: 4px;
             margin-bottom: 4px;
             font-weight: 400;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
 
         @keyframes heartbeat {
             0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+            60% { transform: scale(1); }
         }
 
         header h1 {
@@ -186,6 +410,7 @@
             font-weight: 400;
         }
 
+        /* ========== Tab导航 ========== */
         .tab-nav {
             display: flex;
             justify-content: center;
@@ -203,7 +428,7 @@
             border: none;
             border-radius: var(--radius-lg);
             cursor: pointer;
-            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
             background: var(--card-bg);
             color: var(--text-2);
             box-shadow: var(--shadow-sm);
@@ -222,25 +447,51 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-            transition: left 0.5s ease;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s ease;
         }
 
         .tab-btn:hover::before {
             left: 100%;
         }
 
+        .tab-btn:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: var(--shadow-md);
+        }
+
+        .tab-btn:active {
+            transform: translateY(-2px) scale(0.98);
+        }
+
         .tab-btn.active {
             background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
             color: white;
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            animation: breathe 2s ease-in-out infinite;
+        }
+
+        .tab-btn.active span {
+            animation: iconPop 0.3s ease;
+        }
+
+        @keyframes iconPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
         }
 
         .tab-btn span {
             font-size: 1.2em;
+            transition: transform 0.3s ease;
         }
 
+        .tab-btn:hover span {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        /* ========== 分类区域 ========== */
         .category-section {
             margin-bottom: 20px;
             position: relative;
@@ -264,6 +515,12 @@
             height: 20px;
             background: linear-gradient(180deg, var(--primary) 0%, var(--secondary) 100%);
             border-radius: 2px;
+            animation: titleBarGrow 0.5s ease-out 1s both;
+        }
+
+        @keyframes titleBarGrow {
+            from { height: 0; }
+            to { height: 20px; }
         }
 
         .category-scroll {
@@ -302,23 +559,47 @@
             font-weight: 500;
             color: var(--text-2);
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
             white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-chip::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 107, 138, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.4s ease, height 0.4s ease;
+        }
+
+        .category-chip:hover::after {
+            width: 100%;
+            height: 100%;
         }
 
         .category-chip:hover {
             border-color: var(--primary-light);
             color: var(--primary);
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 4px 15px rgba(255, 107, 138, 0.15);
         }
 
         .category-chip.active {
             background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
             color: white;
             border-color: transparent;
-            box-shadow: 0 4px 15px rgba(255, 107, 138, 0.3);
-            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(255, 107, 138, 0.4);
+            transform: translateY(-2px);
+            animation: breathe 2s ease-in-out infinite;
         }
 
+        /* ========== 菜品网格 ========== */
         .menu-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -327,14 +608,14 @@
 
         .menu-section {
             display: none;
-            animation: fadeInUp 0.5s ease;
         }
 
         .menu-section.active {
             display: block;
+            animation: sectionFadeIn 0.6s ease-out;
         }
 
-        @keyframes fadeInUp {
+        @keyframes sectionFadeIn {
             from {
                 opacity: 0;
                 transform: translateY(20px);
@@ -345,22 +626,54 @@
             }
         }
 
+        /* ========== 菜品卡片 ========== */
         .food-card {
             background: var(--card-bg);
             border-radius: var(--radius-lg);
             overflow: hidden;
             box-shadow: var(--shadow-sm);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
             position: relative;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .food-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 107, 138, 0.05), rgba(255, 167, 81, 0.05));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+        }
+
+        .food-card:hover::before {
+            opacity: 1;
         }
 
         .food-card:hover {
-            transform: translateY(-6px);
-            box-shadow: var(--shadow-lg);
+            transform: translateY(-8px) rotateX(3deg);
+            box-shadow: var(--shadow-xl);
         }
 
         .food-card:active {
-            transform: translateY(-2px);
+            transform: translateY(-4px) rotateX(1deg) scale(0.98);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .food-card.card-clicked {
+            animation: cardPulse 0.4s ease;
+        }
+
+        @keyframes cardPulse {
+            0% { transform: scale(1); }
+            30% { transform: scale(0.95); }
+            60% { transform: scale(1.02); }
+            100% { transform: scale(1); }
         }
 
         .card-image-wrapper {
@@ -373,11 +686,23 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s ease;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .food-card:hover .card-image {
-            transform: scale(1.08);
+            transform: scale(1.12);
+        }
+
+        /* 图片加载动画 */
+        .card-image.loading {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
         }
 
         .card-image-overlay {
@@ -401,6 +726,11 @@
             font-weight: 600;
             color: var(--primary);
             box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .food-card:hover .card-badge {
+            transform: translateY(-2px) scale(1.05);
         }
 
         .card-hot {
@@ -414,10 +744,18 @@
             font-weight: 600;
             color: white;
             display: none;
+            animation: hotPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes hotPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
         }
 
         .card-content {
             padding: 16px;
+            position: relative;
+            z-index: 2;
         }
 
         .card-title {
@@ -426,6 +764,11 @@
             margin-bottom: 8px;
             color: var(--text-1);
             line-height: 1.4;
+            transition: color 0.3s ease;
+        }
+
+        .food-card:hover .card-title {
+            color: var(--primary);
         }
 
         .card-desc {
@@ -449,8 +792,15 @@
             font-size: 1rem;
             font-weight: 600;
             color: var(--primary);
+            animation: priceHeartbeat 3s ease-in-out infinite;
         }
 
+        @keyframes priceHeartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* ========== 添加按钮 ========== */
         .add-button {
             width: 44px;
             height: 44px;
@@ -461,45 +811,83 @@
             font-size: 1.5rem;
             font-weight: 300;
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 12px rgba(255, 107, 138, 0.35);
+            box-shadow: 0 4px 15px rgba(255, 107, 138, 0.4);
             position: relative;
             overflow: hidden;
+            z-index: 10;
         }
 
-        .add-button:hover {
-            transform: scale(1.1) rotate(90deg);
-            box-shadow: 0 6px 20px rgba(255, 107, 138, 0.5);
-        }
-
-        .add-button:active {
-            transform: scale(0.95) rotate(90deg);
-        }
-
-        .add-button.plus-effect::after {
+        .add-button::before {
             content: '';
             position: absolute;
             width: 100%;
             height: 100%;
             border-radius: 50%;
             background: white;
-            animation: ripple 0.6s ease-out;
+            opacity: 0;
+            transform: scale(0);
+            transition: transform 0.5s ease, opacity 0.5s ease;
         }
 
-        @keyframes ripple {
-            0% {
-                transform: scale(0);
-                opacity: 0.5;
-            }
-            100% {
-                transform: scale(2);
+        .add-button:hover::before {
+            transform: scale(2);
+            opacity: 0.2;
+        }
+
+        .add-button:hover {
+            transform: scale(1.15) rotate(90deg);
+            box-shadow: 0 8px 25px rgba(255, 107, 138, 0.5);
+        }
+
+        .add-button:active {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 6px 20px rgba(255, 107, 138, 0.4);
+        }
+
+        .add-button.clicked {
+            animation: buttonPulse 0.5s ease;
+        }
+
+        @keyframes buttonPulse {
+            0% { transform: scale(1) rotate(90deg); }
+            30% { transform: scale(0.9) rotate(90deg); }
+            60% { transform: scale(1.2) rotate(90deg); }
+            100% { transform: scale(1.1) rotate(90deg); }
+        }
+
+        /* ========== 涟漪效果 ========== */
+        .ripple-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            overflow: hidden;
+            border-radius: var(--radius-lg);
+            z-index: 0;
+        }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 107, 138, 0.3);
+            transform: scale(0);
+            animation: rippleEffect 0.6s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes rippleEffect {
+            to {
+                transform: scale(4);
                 opacity: 0;
             }
         }
 
+        /* ========== 布局 ========== */
         .main-layout {
             display: grid;
             grid-template-columns: 1fr 340px;
@@ -511,6 +899,7 @@
             display: block;
         }
 
+        /* ========== 购物车面板 ========== */
         .cart-panel {
             background: var(--card-bg);
             border-radius: var(--radius-lg);
@@ -518,6 +907,12 @@
             padding: 24px;
             position: sticky;
             top: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cart-panel:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
         }
 
         .cart-header {
@@ -539,6 +934,13 @@
 
         .cart-icon {
             font-size: 1.4rem;
+            animation: cartWobble 3s ease-in-out infinite;
+        }
+
+        @keyframes cartWobble {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
         }
 
         .cart-count-badge {
@@ -553,8 +955,22 @@
             font-size: 0.85rem;
             font-weight: 600;
             padding: 0 8px;
+            transition: transform 0.3s ease;
         }
 
+        .cart-count-badge.bounce {
+            animation: badgeBounce 0.4s ease;
+        }
+
+        @keyframes badgeBounce {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.3); }
+            50% { transform: scale(0.9); }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* ========== 空购物车 ========== */
         .cart-empty {
             text-align: center;
             padding: 40px 20px;
@@ -565,6 +981,13 @@
             font-size: 4rem;
             margin-bottom: 16px;
             opacity: 0.4;
+            animation: emptyPlateSpin 4s ease-in-out infinite;
+        }
+
+        @keyframes emptyPlateSpin {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(10deg) scale(1.05); }
+            75% { transform: rotate(-10deg) scale(0.95); }
         }
 
         .cart-empty-text {
@@ -578,6 +1001,7 @@
             color: var(--text-3);
         }
 
+        /* ========== 购物车项目 ========== */
         .cart-items {
             max-height: 360px;
             overflow-y: auto;
@@ -606,6 +1030,18 @@
             padding: 12px 0;
             border-bottom: 1px solid #f8f9fa;
             transition: all 0.3s ease;
+            animation: itemSlideIn 0.3s ease;
+        }
+
+        @keyframes itemSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
         }
 
         .cart-item:last-child {
@@ -617,7 +1053,8 @@
             margin: 0 -8px;
             padding-left: 8px;
             padding-right: 8px;
-            border-radius: 8px;
+            border-radius: 12px;
+            transform: scale(1.02);
         }
 
         .cart-item-image {
@@ -627,6 +1064,11 @@
             object-fit: cover;
             flex-shrink: 0;
             box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .cart-item:hover .cart-item-image {
+            transform: scale(1.1);
         }
 
         .cart-item-info {
@@ -650,6 +1092,7 @@
             font-weight: 600;
         }
 
+        /* ========== 数量控制 ========== */
         .quantity-controls {
             display: flex;
             align-items: center;
@@ -657,6 +1100,11 @@
             background: #fff8f9;
             padding: 4px;
             border-radius: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .cart-item:hover .quantity-controls {
+            transform: scale(1.05);
         }
 
         .qty-btn {
@@ -669,7 +1117,7 @@
             font-size: 1rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.25s ease;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -679,11 +1127,11 @@
         .qty-btn:hover {
             background: var(--primary);
             color: white;
-            transform: scale(1.1);
+            transform: scale(1.2);
         }
 
         .qty-btn:active {
-            transform: scale(0.95);
+            transform: scale(1.1);
         }
 
         .qty-btn:disabled {
@@ -703,12 +1151,30 @@
             font-weight: 700;
             font-size: 0.95rem;
             color: var(--text-1);
+            transition: transform 0.2s ease;
         }
 
+        .qty-value.change {
+            animation: qtyBounce 0.3s ease;
+        }
+
+        @keyframes qtyBounce {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        /* ========== 购物车汇总 ========== */
         .cart-summary {
             padding-top: 16px;
             border-top: 2px solid var(--border-light);
             margin-bottom: 16px;
+            animation: summaryFadeIn 0.3s ease;
+        }
+
+        @keyframes summaryFadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .summary-row {
@@ -746,8 +1212,15 @@
             font-size: 1.5rem;
             font-weight: 700;
             color: var(--primary);
+            animation: totalGlow 2s ease-in-out infinite;
         }
 
+        @keyframes totalGlow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        /* ========== 结账按钮 ========== */
         .checkout-btn {
             width: 100%;
             padding: 16px;
@@ -759,12 +1232,12 @@
             font-weight: 600;
             font-family: 'Noto Serif SC', sans-serif;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
-            box-shadow: 0 6px 20px rgba(255, 107, 138, 0.35);
+            box-shadow: 0 6px 25px rgba(255, 107, 138, 0.4);
             position: relative;
             overflow: hidden;
         }
@@ -776,8 +1249,8 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-            transition: left 0.6s ease;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.8s ease;
         }
 
         .checkout-btn:hover::before {
@@ -785,12 +1258,13 @@
         }
 
         .checkout-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(255, 107, 138, 0.45);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 10px 35px rgba(255, 107, 138, 0.5);
         }
 
         .checkout-btn:active {
-            transform: translateY(0);
+            transform: translateY(-2px) scale(1);
+            box-shadow: 0 8px 30px rgba(255, 107, 138, 0.4);
         }
 
         .checkout-btn:disabled {
@@ -799,6 +1273,19 @@
             transform: none;
         }
 
+        .checkout-btn:disabled:hover::before {
+            left: -100%;
+        }
+
+        .checkout-btn span {
+            transition: transform 0.3s ease;
+        }
+
+        .checkout-btn:hover span {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        /* ========== 移动端购物车FAB ========== */
         .mobile-cart-fab {
             display: none;
             position: fixed;
@@ -816,17 +1303,27 @@
             border: none;
             font-size: 1.8rem;
             cursor: pointer;
-            box-shadow: 0 8px 25px rgba(255, 107, 138, 0.4);
-            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px rgba(255, 107, 138, 0.5);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
             display: flex;
             align-items: center;
             justify-content: center;
             position: relative;
+            animation: fabPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes fabPulse {
+            0%, 100% { box-shadow: 0 8px 30px rgba(255, 107, 138, 0.5); }
+            50% { box-shadow: 0 12px 40px rgba(255, 107, 138, 0.7); }
         }
 
         .fab-btn:hover {
-            transform: scale(1.1);
-            box-shadow: 0 12px 35px rgba(255, 107, 138, 0.5);
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 12px 45px rgba(255, 107, 138, 0.6);
+        }
+
+        .fab-btn:active {
+            transform: scale(1.1) rotate(3deg);
         }
 
         .fab-badge {
@@ -845,8 +1342,22 @@
             justify-content: center;
             padding: 0 6px;
             border: 2px solid white;
+            transition: transform 0.3s ease;
         }
 
+        .fab-badge.bounce {
+            animation: fabBadgeBounce 0.5s ease;
+        }
+
+        @keyframes fabBadgeBounce {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.4); }
+            50% { transform: scale(0.8); }
+            70% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* ========== 移动端抽屉 ========== */
         .mobile-cart-drawer {
             display: none;
             position: fixed;
@@ -858,8 +1369,8 @@
             z-index: 200;
             max-height: 85vh;
             transform: translateY(100%);
-            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 -10px 40px rgba(0,0,0,0.15);
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 -15px 50px rgba(0,0,0,0.2);
         }
 
         .mobile-cart-drawer.open {
@@ -872,6 +1383,11 @@
             background: #e0e0e0;
             border-radius: 3px;
             margin: 12px auto;
+            transition: width 0.3s ease;
+        }
+
+        .mobile-cart-drawer.open .drawer-handle {
+            width: 40px;
         }
 
         .drawer-content {
@@ -906,14 +1422,15 @@
             background: #f0f0f0;
             font-size: 1.2rem;
             cursor: pointer;
-            transition: all 0.25s ease;
+            transition: all 0.3s ease;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .drawer-close:hover {
-            background: #e0e0e0;
+            background: var(--primary-light);
+            transform: rotate(90deg) scale(1.1);
         }
 
         .drawer-overlay {
@@ -927,7 +1444,8 @@
             z-index: 150;
             opacity: 0;
             visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+            backdrop-filter: blur(5px);
         }
 
         .drawer-overlay.show {
@@ -935,6 +1453,7 @@
             visibility: visible;
         }
 
+        /* ========== Toast通知 ========== */
         .toast {
             position: fixed;
             top: 80px;
@@ -945,14 +1464,14 @@
             pointer-events: none;
             background: rgba(255,255,255,0.98);
             backdrop-filter: blur(10px);
-            padding: 14px 24px;
-            border-radius: var(--radius-md);
-            box-shadow: var(--shadow-lg);
+            padding: 14px 28px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl);
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             z-index: 1000;
-            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, visibility 0.3s ease;
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease, visibility 0.4s ease;
             border-left: 4px solid var(--primary);
             font-weight: 500;
         }
@@ -962,12 +1481,27 @@
             opacity: 1;
             visibility: visible;
             pointer-events: auto;
+            animation: toastWobble 0.5s ease 0.5s;
+        }
+
+        @keyframes toastWobble {
+            0%, 100% { transform: translateX(-50%) translateY(0) rotate(0deg); }
+            25% { transform: translateX(-50%) translateY(0) rotate(-2deg); }
+            75% { transform: translateX(-50%) translateY(0) rotate(2deg); }
         }
 
         .toast-icon {
-            font-size: 1.2rem;
+            font-size: 1.3rem;
+            animation: toastIconPop 0.5s ease;
         }
 
+        @keyframes toastIconPop {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        /* ========== 连接状态 ========== */
         .connection-status {
             position: fixed;
             bottom: 120px;
@@ -991,17 +1525,15 @@
             border-radius: 50%;
             background: #00b894;
             box-shadow: 0 0 8px rgba(0, 184, 148, 0.5);
+            animation: statusPulse 2s ease-in-out infinite;
         }
 
-        @media (max-width: 640px) {
-            .connection-status {
-                bottom: 100px;
-                right: 12px;
-                padding: 6px 12px;
-                font-size: 0.75rem;
-            }
+        @keyframes statusPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.8; }
         }
 
+        /* ========== 订单弹窗 ========== */
         .order-modal {
             position: fixed;
             top: 0;
@@ -1015,7 +1547,8 @@
             justify-content: center;
             padding: 20px;
             opacity: 0;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.4s ease;
+            backdrop-filter: blur(8px);
         }
 
         .order-modal.show {
@@ -1025,13 +1558,14 @@
 
         .order-modal-content {
             background: var(--card-bg);
-            border-radius: var(--radius-lg);
+            border-radius: var(--radius-xl);
             max-width: 420px;
             width: 100%;
             max-height: 80vh;
             overflow-y: auto;
-            transform: scale(0.9) translateY(20px);
-            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: scale(0.8) translateY(30px);
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
         }
 
         .order-modal.show .order-modal-content {
@@ -1040,20 +1574,52 @@
 
         .order-modal-header {
             background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            padding: 24px;
+            padding: 28px;
             text-align: center;
             color: white;
             position: relative;
+            overflow: hidden;
+        }
+
+        .order-modal-header::before {
+            content: '💕';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: modalHeartFloat 3s ease-in-out infinite;
+        }
+
+        .order-modal-header::after {
+            content: '💕';
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: modalHeartFloat 3s ease-in-out infinite reverse;
+        }
+
+        @keyframes modalHeartFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(10deg); }
         }
 
         .order-modal-title {
             font-family: 'Ma Shan Zheng', cursive;
-            font-size: 1.5rem;
-            margin-bottom: 4px;
+            font-size: 1.6rem;
+            margin-bottom: 6px;
+            animation: titleShine 2s ease-in-out infinite;
+        }
+
+        @keyframes titleShine {
+            0%, 100% { text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+            50% { text-shadow: 0 0 20px rgba(255,255,255,0.5); }
         }
 
         .order-modal-subtitle {
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             opacity: 0.9;
         }
 
@@ -1065,8 +1631,14 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 12px 0;
+            padding: 14px 0;
             border-bottom: 1px solid #f0f0f0;
+            animation: orderItemFadeIn 0.3s ease both;
+        }
+
+        @keyframes orderItemFadeIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
         }
 
         .order-list-item:last-child {
@@ -1080,16 +1652,21 @@
         }
 
         .order-item-img {
-            width: 48px;
-            height: 48px;
-            border-radius: 10px;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
             object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .order-item:hover .order-item-img {
+            transform: scale(1.1);
         }
 
         .order-item-name {
             font-weight: 600;
             font-size: 0.95rem;
-            margin-bottom: 2px;
+            margin-bottom: 3px;
         }
 
         .order-item-qty {
@@ -1121,17 +1698,29 @@
             font-size: 1.8rem;
             font-weight: 700;
             color: var(--primary);
+            animation: totalPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes totalPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
         }
 
         .order-note {
-            margin-top: 20px;
-            padding: 16px;
-            background: #fff8f9;
-            border-radius: var(--radius-sm);
+            margin-top: 24px;
+            padding: 18px;
+            background: linear-gradient(135deg, #fff8f9 0%, #fff0f3 100%);
+            border-radius: var(--radius-md);
             text-align: center;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             color: var(--text-2);
-            line-height: 1.8;
+            line-height: 1.9;
+            animation: noteFadeIn 0.5s ease 0.3s both;
+        }
+
+        @keyframes noteFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .order-modal-footer {
@@ -1140,22 +1729,25 @@
 
         .close-modal-btn {
             width: 100%;
-            padding: 14px;
+            padding: 16px;
             border: none;
-            border-radius: var(--radius-sm);
-            background: #f0f0f0;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, #f8f9fa 0%, #f0f0f0 100%);
             color: var(--text-1);
             font-size: 1rem;
             font-weight: 600;
             font-family: 'Noto Serif SC', sans-serif;
             cursor: pointer;
-            transition: all 0.25s ease;
+            transition: all 0.3s ease;
         }
 
         .close-modal-btn:hover {
-            background: #e0e0e0;
+            background: linear-gradient(135deg, #f0f0f0 0%, #e8e8e8 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
 
+        /* ========== 响应式 ========== */
         @media (max-width: 900px) {
             .main-layout {
                 grid-template-columns: 1fr;
@@ -1175,6 +1767,10 @@
 
             .drawer-overlay {
                 display: block;
+            }
+
+            .connection-status {
+                bottom: 100px;
             }
         }
 
@@ -1216,7 +1812,7 @@
             }
 
             .tab-btn {
-                padding: 10px 14px;
+                padding: 12px 16px;
                 font-size: 0.85rem;
                 border-radius: var(--radius-md);
             }
@@ -1237,42 +1833,42 @@
             }
 
             .card-content {
-                padding: 16px;
+                padding: 14px;
             }
 
             .card-title {
-                font-size: 1.1rem;
-                margin-bottom: 8px;
+                font-size: 1.05rem;
+                margin-bottom: 6px;
             }
 
             .card-desc {
                 font-size: 0.85rem;
-                margin-bottom: 14px;
+                margin-bottom: 12px;
                 -webkit-line-clamp: 2;
             }
 
             .card-price {
-                font-size: 1.2rem;
+                font-size: 1.1rem;
             }
 
             .add-button {
                 width: 40px;
                 height: 40px;
-                font-size: 1.4rem;
+                font-size: 1.3rem;
             }
 
             .card-badge {
                 top: 10px;
                 left: 10px;
                 padding: 5px 12px;
-                font-size: 0.75rem;
+                font-size: 0.7rem;
             }
 
             .card-hot {
                 top: 10px;
                 right: 10px;
                 padding: 4px 10px;
-                font-size: 0.7rem;
+                font-size: 0.65rem;
             }
 
             .category-chip {
@@ -1281,7 +1877,7 @@
             }
 
             .section-title {
-                font-size: 1.1rem;
+                font-size: 1.05rem;
                 margin-bottom: 12px;
             }
 
@@ -1305,6 +1901,19 @@
             .mobile-cart-drawer {
                 max-height: 75vh;
             }
+
+            .connection-status {
+                bottom: 90px;
+                right: 12px;
+                padding: 6px 12px;
+                font-size: 0.7rem;
+            }
+
+            .toast {
+                top: 60px;
+                padding: 12px 20px;
+                font-size: 0.85rem;
+            }
         }
     </style>
 </head>
@@ -1314,19 +1923,19 @@
     <div class="app-container">
         <header>
             <div class="header-content">
-                <div class="kitchen-name">小吴厨房</div>
-                <div class="header-icon">💖</div>
-                <h1>亲爱的，今晚想吃什么？</h1>
-                <p>为你准备了爱心家常菜 · 特调鸡尾酒</p>
+                <div class="kitchen-name animate-title">小吴厨房</div>
+                <div class="header-icon animate-heart">💖</div>
+                <h1 class="animate-title" style="animation-delay: 0.2s;">亲爱的，今晚想吃什么？</h1>
+                <p class="animate-subtitle">为你准备了爱心家常菜 · 特调鸡尾酒</p>
             </div>
         </header>
 
         <div class="tab-nav">
-            <button class="tab-btn active" data-tab="food">
+            <button class="tab-btn active animate-tab-left" data-tab="food">
                 <span>🍳</span>
                 家常菜
             </button>
-            <button class="tab-btn" data-tab="drinks">
+            <button class="tab-btn animate-tab-right" data-tab="drinks">
                 <span>🍸</span>
                 特调酒
             </button>
@@ -1335,22 +1944,22 @@
         <div class="main-layout">
             <div class="menu-content">
                 <div id="food-section" class="menu-section active">
-                    <div class="category-section">
+                    <div class="category-section animate-category">
                         <div class="section-title">菜系分类</div>
                         <div class="category-scroll" id="food-categories">
-                            <button class="category-chip active" data-category="all">全部</button>
-                            <button class="category-chip" data-category="vegetable">🥬 素菜</button>
-                            <button class="category-chip" data-category="meat">🍖 荤菜</button>
-                            <button class="category-chip" data-category="seafood">🦐 海鲜</button>
-                            <button class="category-chip" data-category="soup">🍲 汤品</button>
-                            <button class="category-chip" data-category="staple">🍚 主食</button>
+                            <button class="category-chip active" data-category="all" style="animation-delay: 0s;">全部</button>
+                            <button class="category-chip" data-category="vegetable" style="animation-delay: 0.05s;">🥬 素菜</button>
+                            <button class="category-chip" data-category="meat" style="animation-delay: 0.1s;">🍖 荤菜</button>
+                            <button class="category-chip" data-category="seafood" style="animation-delay: 0.15s;">🦐 海鲜</button>
+                            <button class="category-chip" data-category="soup" style="animation-delay: 0.2s;">🍲 汤品</button>
+                            <button class="category-chip" data-category="staple" style="animation-delay: 0.25s;">🍚 主食</button>
                         </div>
                     </div>
                     <div class="menu-grid" id="food-grid"></div>
                 </div>
 
                 <div id="drinks-section" class="menu-section">
-                    <div class="category-section">
+                    <div class="category-section animate-category">
                         <div class="section-title">酒品分类</div>
                         <div class="category-scroll" id="drink-categories">
                             <button class="category-chip active" data-category="all">全部</button>
@@ -1482,6 +2091,7 @@
     </div>
 
     <script>
+        // ========== 数据定义 ==========
         const foodItems = [
             { id: 1, name: '红烧肉', desc: '精选五花肉，慢炖入味，肥而不腻，入口即化', price: 0, category: 'meat', hot: true, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20braised%20pork%20belly%20hong%20shao%20rou%20delicious%20food%20photography%20dark%20sauce%20glistening&image_size=square_hd' },
             { id: 2, name: '糖醋排骨', desc: '酸甜可口，外酥里嫩，经典开胃下饭菜', price: 0, category: 'meat', hot: true, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20sweet%20and%20sour%20pork%20ribs%20tang%20cu%20pai%20gu%20delicious%20food%20photography%20glazed&image_size=square_hd' },
@@ -1557,7 +2167,9 @@
         ];
 
         let cart = [];
+        let parallaxEnabled = true;
 
+        // ========== 存储管理 ==========
         function saveCartToStorage() {
             try {
                 localStorage.setItem('love_kitchen_cart', JSON.stringify(cart));
@@ -1579,28 +2191,74 @@
             }
         }
 
+        // ========== 浮动爱心（多层次视差） ==========
         function createFloatingHearts() {
-            const hearts = ['💕', '💗', '💖', '💝', '🌸', '✨'];
+            const hearts = ['💕', '💗', '💖', '💝', '🌸', '✨', '❤️'];
             const container = document.getElementById('hearts');
-            for (let i = 0; i < 15; i++) {
+            
+            // 慢速层（背景）
+            for (let i = 0; i < 6; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart parallax-slow';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.fontSize = (Math.random() * 15 + 8) + 'px';
+                heart.style.animationDelay = Math.random() * 15 + 's';
+                container.appendChild(heart);
+            }
+            
+            // 中速层
+            for (let i = 0; i < 8; i++) {
                 const heart = document.createElement('div');
                 heart.className = 'heart';
                 heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
                 heart.style.left = Math.random() * 100 + '%';
                 heart.style.top = Math.random() * 100 + '%';
-                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                heart.style.fontSize = (Math.random() * 20 + 12) + 'px';
                 heart.style.animationDelay = Math.random() * 10 + 's';
-                heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                container.appendChild(heart);
+            }
+            
+            // 快速层（前景）
+            for (let i = 0; i < 5; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart parallax-fast';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.fontSize = (Math.random() * 18 + 15) + 'px';
+                heart.style.animationDelay = Math.random() * 5 + 's';
                 container.appendChild(heart);
             }
         }
 
-        function createMenuCard(item) {
+        // ========== 滚动视差 ==========
+        function setupParallax() {
+            if (!parallaxEnabled) return;
+            
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                const hearts = document.querySelectorAll('.heart');
+                
+                hearts.forEach((heart, index) => {
+                    const layer = heart.classList.contains('parallax-fast') ? 0.5 :
+                                  heart.classList.contains('parallax-slow') ? 0.1 : 0.3;
+                    const baseTop = parseFloat(heart.dataset.baseTop || heart.style.top);
+                    heart.style.transform = `translateY(${scrollY * layer}px)`;
+                });
+            }, { passive: true });
+        }
+
+        // ========== 菜品卡片创建 ==========
+        function createMenuCard(item, index) {
             const isHot = item.hot ? `<div class="card-hot" style="display:block;">🔥 人气</div>` : '';
+            const delay = index * 0.05;
             return `
-                <div class="food-card" onclick="addToCart(${item.id}, '${item.id < 100 ? 'food' : 'drinks'}'); rippleEffect(this);">
+                <div class="food-card animate-card" style="animation-delay: ${1.3 + delay}s;" data-id="${item.id}" data-type="${item.id < 100 ? 'food' : 'drinks'}">
+                    <div class="ripple-container"></div>
                     <div class="card-image-wrapper">
-                        <img src="${item.image}" alt="${item.name}" class="card-image" loading="lazy">
+                        <img src="${item.image}" alt="${item.name}" class="card-image" loading="lazy" onload="this.classList.remove('loading');" onerror="this.classList.add('loading');">
                         <div class="card-image-overlay"></div>
                         <span class="card-badge">${getCategoryName(item.category, item.id < 100 ? 'food' : 'drinks')}</span>
                         ${isHot}
@@ -1610,17 +2268,102 @@
                         <p class="card-desc">${item.desc}</p>
                         <div class="card-footer">
                             <span class="card-price">❤️</span>
-                            <button class="add-button" onclick="event.stopPropagation(); addToCart(${item.id}, '${item.id < 100 ? 'food' : 'drinks'}'); rippleEffect(this);">+</button>
+                            <button class="add-button" onclick="event.stopPropagation(); handleAddToCart(${item.id}, '${item.id < 100 ? 'food' : 'drinks'}', this);">+</button>
                         </div>
                     </div>
                 </div>
             `;
         }
 
-        function rippleEffect(el) {
-            el.classList.add('plus-effect');
-            setTimeout(() => el.classList.remove('plus-effect'), 600);
+        // ========== 涟漪效果 ==========
+        function createRipple(event, element) {
+            const rippleContainer = element.querySelector('.ripple-container');
+            if (!rippleContainer) return;
+            
+            const rect = element.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = event.clientX - rect.left - size / 2;
+            const y = event.clientY - rect.top - size / 2;
+            
+            const ripple = document.createElement('div');
+            ripple.className = 'ripple';
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            
+            rippleContainer.appendChild(ripple);
+            
+            setTimeout(() => ripple.remove(), 600);
         }
+
+        // ========== 购物车飞入动画 ==========
+        function flyHeartToCart(startX, startY, targetX, targetY) {
+            const heart = document.createElement('div');
+            heart.className = 'fly-heart';
+            heart.textContent = '❤️';
+            heart.style.left = startX + 'px';
+            heart.style.top = startY + 'px';
+            document.body.appendChild(heart);
+            
+            // 计算贝塞尔曲线轨迹
+            const midX = startX + (targetX - startX) * 0.5 + 50;
+            const midY = startY - 50;
+            
+            heart.animate([
+                { left: startX + 'px', top: startY + 'px', opacity: 1, transform: 'scale(1) rotate(0deg)' },
+                { left: midX + 'px', top: midY + 'px', opacity: 1, transform: 'scale(1.5) rotate(15deg)' },
+                { left: targetX + 'px', top: targetY + 'px', opacity: 0, transform: 'scale(0.3) rotate(-5deg)' }
+            ], {
+                duration: 800,
+                easing: 'cubic-bezier(0.4, 0, 0.2, 1)'
+            }).onfinish = () => heart.remove();
+        }
+
+        // ========== 添加购物车（带动画） ==========
+        function handleAddToCart(itemId, type, buttonElement) {
+            const card = buttonElement.closest('.food-card');
+            const cardRect = card.getBoundingClientRect();
+            
+            // 获取购物车位置
+            let targetElement;
+            if (window.innerWidth <= 900) {
+                targetElement = document.getElementById('mobile-fab');
+            } else {
+                targetElement = document.querySelector('.cart-panel');
+            }
+            
+            const targetRect = targetElement.getBoundingClientRect();
+            
+            // 执行飞入动画
+            flyHeartToCart(
+                cardRect.left + cardRect.width / 2,
+                cardRect.top + cardRect.height / 2,
+                targetRect.left + targetRect.width / 2,
+                targetRect.top + targetRect.height / 2
+            );
+            
+            // 添加按钮动画
+            buttonElement.classList.add('clicked');
+            setTimeout(() => buttonElement.classList.remove('clicked'), 500);
+            
+            // 卡片脉冲动画
+            card.classList.add('card-clicked');
+            setTimeout(() => card.classList.remove('card-clicked'), 400);
+            
+            // 添加到购物车
+            addToCart(itemId, type);
+        }
+
+        // ========== 卡片点击事件 ==========
+        document.addEventListener('click', (e) => {
+            const card = e.target.closest('.food-card');
+            if (card && !e.target.closest('.add-button')) {
+                const itemId = parseInt(card.dataset.id);
+                const type = card.dataset.type;
+                createRipple(e, card);
+                handleAddToCart(itemId, type, card.querySelector('.add-button'));
+            }
+        });
 
         function getCategoryName(category, type) {
             const foodCategories = {
@@ -1641,7 +2384,7 @@
 
         function renderMenu(items, containerId) {
             const container = document.getElementById(containerId);
-            container.innerHTML = items.map(createMenuCard).join('');
+            container.innerHTML = items.map((item, index) => createMenuCard(item, index)).join('');
         }
 
         function filterMenu(type, category) {
@@ -1650,6 +2393,7 @@
             renderMenu(filtered, type === 'food' ? 'food-grid' : 'drinks-grid');
         }
 
+        // ========== 购物车逻辑 ==========
         function addToCart(itemId, type) {
             const items = type === 'food' ? foodItems : drinkItems;
             const item = items.find(i => i.id === itemId);
@@ -1693,8 +2437,8 @@
                 </div>
             `;
 
-            const itemsHtml = cart.map(item => `
-                <div class="cart-item">
+            const itemsHtml = cart.map((item, idx) => `
+                <div class="cart-item" style="animation-delay: ${idx * 0.05}s;">
                     <img src="${item.image}" alt="${item.name}" class="cart-item-image">
                     <div class="cart-item-info">
                         <div class="cart-item-name">${item.name}</div>
@@ -1702,7 +2446,7 @@
                     </div>
                     <div class="quantity-controls">
                         <button class="qty-btn" onclick="event.stopPropagation(); removeFromCart(${item.id});">−</button>
-                        <span class="qty-value">${item.quantity}</span>
+                        <span class="qty-value" id="qty-${item.id}">${item.quantity}</span>
                         <button class="qty-btn" onclick="event.stopPropagation(); addToCart(${item.id}, '${item.id < 100 ? 'food' : 'drinks'}');">+</button>
                     </div>
                 </div>
@@ -1711,12 +2455,21 @@
             document.getElementById('cart-items').innerHTML = cart.length === 0 ? emptyHtml : itemsHtml;
             document.getElementById('drawer-items').innerHTML = cart.length === 0 ? emptyHtml : itemsHtml;
 
-            document.getElementById('cart-summary').style.display = 'none';
-            document.getElementById('drawer-summary').style.display = 'none';
+            document.getElementById('cart-summary').style.display = cart.length === 0 ? 'none' : 'block';
+            document.getElementById('drawer-summary').style.display = cart.length === 0 ? 'none' : 'block';
 
-            document.getElementById('cart-count').textContent = cartCount;
-            document.getElementById('drawer-count').textContent = cartCount;
-            document.getElementById('fab-badge').textContent = cartCount;
+            // Badge弹跳动画
+            const badges = ['cart-count', 'drawer-count', 'fab-badge'];
+            badges.forEach(id => {
+                const badge = document.getElementById(id);
+                const oldValue = parseInt(badge.textContent);
+                badge.textContent = cartCount;
+                if (oldValue !== cartCount) {
+                    badge.classList.add('bounce');
+                    setTimeout(() => badge.classList.remove('bounce'), 400);
+                }
+            });
+
             document.getElementById('cart-item-count').textContent = `${totalQuantity} 份`;
             document.getElementById('drawer-item-count').textContent = `${totalQuantity} 份`;
             document.getElementById('cart-total').textContent = totalAmount;
@@ -1728,13 +2481,10 @@
             drawerCheckoutBtn.disabled = cart.length === 0;
 
             const fab = document.getElementById('mobile-fab');
-            if (cart.length > 0) {
-                fab.style.display = 'block';
-            } else {
-                fab.style.display = 'none';
-            }
+            fab.style.display = cart.length > 0 ? 'block' : 'none';
         }
 
+        // ========== Toast通知 ==========
         function showToast(message) {
             const toast = document.getElementById('toast');
             const toastMessage = document.getElementById('toast-message');
@@ -1742,34 +2492,62 @@
             toast.classList.add('show');
             setTimeout(() => {
                 toast.classList.remove('show');
-            }, 2000);
+            }, 2500);
         }
 
+        // ========== Tab切换 ==========
         function switchTab(tab) {
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            document.querySelectorAll('.menu-section').forEach(section => section.classList.remove('active'));
+            const currentTab = document.querySelector('.tab-btn.active');
+            const newTab = document.querySelector(`.tab-btn[data-tab="${tab}"]`);
             
-            event.currentTarget.classList.add('active');
-            document.getElementById(`${tab}-section`).classList.add('active');
+            // Tab按钮动画
+            currentTab.classList.remove('active');
+            newTab.classList.add('active');
+            
+            // 内容切换动画
+            const currentSection = document.querySelector('.menu-section.active');
+            const newSection = document.getElementById(`${tab}-section`);
+            
+            currentSection.style.opacity = '0';
+            currentSection.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                currentSection.classList.remove('active');
+                newSection.classList.add('active');
+                newSection.style.opacity = '1';
+                newSection.style.transform = 'translateY(0)';
+            }, 200);
         }
 
+        // ========== 抽屉控制 ==========
         function toggleDrawer() {
             const drawer = document.getElementById('mobile-drawer');
             const overlay = document.getElementById('drawer-overlay');
+            const isOpen = drawer.classList.contains('open');
+            
             drawer.classList.toggle('open');
             overlay.classList.toggle('show');
-            document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : '';
+            
+            // 背景缩放效果
+            const appContainer = document.querySelector('.app-container');
+            if (!isOpen) {
+                appContainer.style.transform = 'scale(0.98)';
+                appContainer.style.transition = 'transform 0.4s ease';
+            } else {
+                appContainer.style.transform = 'scale(1)';
+            }
+            
+            document.body.style.overflow = isOpen ? '' : 'hidden';
         }
 
+        // ========== 订单弹窗 ==========
         function showOrderModal() {
             const modal = document.getElementById('order-modal');
             const orderList = document.getElementById('order-list');
             const orderTotal = document.getElementById('order-total');
 
-            const totalAmount = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-
-            orderList.innerHTML = cart.map(item => `
-                <div class="order-list-item">
+            orderList.innerHTML = cart.map((item, idx) => `
+                <div class="order-list-item" style="animation-delay: ${idx * 0.1}s;">
                     <div class="order-item-info">
                         <img src="${item.image}" alt="${item.name}" class="order-item-img">
                         <div>
@@ -1790,24 +2568,17 @@
             modal.classList.remove('show');
         }
 
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                switchTab(btn.dataset.tab);
-            });
-        });
-
+        // ========== 分类滚动设置 ==========
         function setupCategoryScroll(containerId) {
             const container = document.getElementById(containerId);
             let startX = 0;
             let startY = 0;
             let isScrolling = false;
-            let scrollStartLeft = 0;
 
             container.addEventListener('touchstart', (e) => {
                 startX = e.touches[0].clientX;
                 startY = e.touches[0].clientY;
                 isScrolling = false;
-                scrollStartLeft = container.scrollLeft;
             }, { passive: true });
 
             container.addEventListener('touchmove', (e) => {
@@ -1817,8 +2588,6 @@
                 const diffY = Math.abs(currentY - startY);
                 if (diffX > diffY && diffX > 5) {
                     isScrolling = true;
-                } else if (diffY > diffX && diffY > 5) {
-                    isScrolling = false;
                 }
             }, { passive: true });
 
@@ -1841,36 +2610,33 @@
             });
         }
 
+        // ========== 初始化 ==========
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
         setupCategoryScroll('food-categories');
         setupCategoryScroll('drink-categories');
 
         document.getElementById('checkout-btn').addEventListener('click', () => {
-            if (cart.length > 0) {
-                showOrderModal();
-            }
+            if (cart.length > 0) showOrderModal();
         });
 
         document.getElementById('drawer-checkout-btn').addEventListener('click', () => {
             if (cart.length > 0) {
                 toggleDrawer();
-                setTimeout(showOrderModal, 300);
+                setTimeout(showOrderModal, 400);
             }
         });
-
-        function clearCart() {
-            cart = [];
-            updateCart();
-            saveCartToStorage();
-        }
 
         document.getElementById('order-modal').addEventListener('click', (e) => {
-            if (e.target.id === 'order-modal') {
-                closeOrderModal();
-            }
+            if (e.target.id === 'order-modal') closeOrderModal();
         });
 
+        // 初始化
         loadCartFromStorage();
         createFloatingHearts();
+        setupParallax();
         renderMenu(foodItems, 'food-grid');
         renderMenu(drinkItems, 'drinks-grid');
     </script>
