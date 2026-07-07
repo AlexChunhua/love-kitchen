@@ -243,7 +243,6 @@
 
         .category-section {
             margin-bottom: 20px;
-            overflow-x: hidden;
             position: relative;
         }
 
@@ -270,16 +269,19 @@
         .category-scroll {
             display: flex;
             gap: 10px;
-            overflow-x: auto;
+            overflow-x: scroll;
             overflow-y: hidden;
-            padding-bottom: 8px;
+            padding: 4px 4px 12px;
+            margin: 0 -4px;
             scrollbar-width: none;
             -ms-overflow-style: none;
             -webkit-overflow-scrolling: touch;
-            touch-action: pan-x;
+            touch-action: pan-x manipulation;
             min-width: 0;
             -webkit-tap-highlight-color: transparent;
             cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
         }
 
         .category-scroll:active {
@@ -1226,6 +1228,8 @@
             .menu-grid {
                 grid-template-columns: 1fr;
                 gap: 16px;
+                max-width: 320px;
+                margin: 0 auto;
             }
 
             .card-image-wrapper {
@@ -1795,18 +1799,31 @@
         function setupCategoryScroll(containerId) {
             const container = document.getElementById(containerId);
             let startX = 0;
+            let startY = 0;
             let isScrolling = false;
+            let scrollStartLeft = 0;
 
             container.addEventListener('touchstart', (e) => {
                 startX = e.touches[0].clientX;
+                startY = e.touches[0].clientY;
                 isScrolling = false;
+                scrollStartLeft = container.scrollLeft;
             }, { passive: true });
 
             container.addEventListener('touchmove', (e) => {
                 const currentX = e.touches[0].clientX;
-                if (Math.abs(currentX - startX) > 5) {
+                const currentY = e.touches[0].clientY;
+                const diffX = Math.abs(currentX - startX);
+                const diffY = Math.abs(currentY - startY);
+                if (diffX > diffY && diffX > 5) {
                     isScrolling = true;
+                } else if (diffY > diffX && diffY > 5) {
+                    isScrolling = false;
                 }
+            }, { passive: true });
+
+            container.addEventListener('touchend', () => {
+                setTimeout(() => { isScrolling = false; }, 100);
             }, { passive: true });
 
             container.addEventListener('click', (e) => {
