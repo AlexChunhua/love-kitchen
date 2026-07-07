@@ -267,10 +267,13 @@
             display: flex;
             gap: 10px;
             overflow-x: auto;
+            overflow-y: hidden;
             padding-bottom: 8px;
             scrollbar-width: none;
             -ms-overflow-style: none;
             -webkit-overflow-scrolling: touch;
+            touch-action: pan-x;
+            min-width: 0;
         }
 
         .category-scroll::-webkit-scrollbar {
