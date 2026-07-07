@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>❤️ 亲爱的点菜 - 为你准备的爱心厨房</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #ff6b8a;
+            --primary-dark: #e85d75;
+            --primary-light: #ffb6c1;
+            --secondary: #ffa751;
+            --accent: #ffd93d;
+            --bg-gradient-1: #fff5f7;
+            --bg-gradient-2: #ffe8ec;
+            --card-bg: #ffffff;
+            --text-1: #2d3436;
+            --text-2: #636e72;
+            --text-3: #b2bec3;
+            --border-light: #ffe0e6;
+            --shadow-sm: 0 2px 8px rgba(255, 107, 138, 0.08);
+            --shadow-md: 0 4px 20px rgba(255, 107, 138, 0.12);
+            --shadow-lg: 0 8px 30px rgba(255, 107, 138, 0.18);
+            --radius-sm: 12px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Serif SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(180deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 100%);
+            min-height: 100vh;
+            color: var(--text-1);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 182, 193, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -30%;
+            left: -15%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 167, 81, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.15;
+            animation: float 15s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(10deg);
+            }
+        }
+
+        .app-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+            padding-bottom: 100px;
+        }
+
+        header {
+            position: relative;
+            padding: 48px 24px 40px;
+            text-align: center;
+            margin-bottom: 24px;
+            overflow: hidden;
+            border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+            background: linear-gradient(135deg, #ff6b8a 0%, #ff8fa3 50%, #ffa751 100%);
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            right: -10%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-icon {
+            font-size: 48px;
+            margin-bottom: 8px;
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        header h1 {
+            font-family: 'Ma Shan Zheng', 'ZCOOL XiaoWei', cursive;
+            font-size: 2.2rem;
+            color: white;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.9);
+            font-weight: 400;
+        }
+
+        .tab-nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            max-width: 200px;
+            padding: 16px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'Noto Serif SC', sans-serif;
+            border: none;
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            background: var(--card-bg);
+            color: var(--text-2);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .tab-btn:hover::before {
+            left: 100%;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .tab-btn span {
+            font-size: 1.2em;
+        }
+
+        .category-section {
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-1);
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: linear-gradient(180deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 2px;
+        }
+
+        .category-scroll {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .category-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-chip {
+            flex-shrink: 0;
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1.5px solid var(--border-light);
+            background: var(--card-bg);
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .category-chip:hover {
+            border-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .category-chip.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(255, 107, 138, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-section {
+            display: none;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .menu-section.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .food-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .food-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .food-card:active {
+            transform: translateY(-2px);
+        }
+
+        .card-image-wrapper {
+            position: relative;
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .food-card:hover .card-image {
+            transform: scale(1.08);
+        }
+
+        .card-image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 6px 14px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .card-hot {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 4px 10px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffa751 100%);
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: white;
+            display: none;
+        }
+
+        .card-content {
+            padding: 16px;
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-1);
+            line-height: 1.4;
+        }
+
+        .card-desc {
+            font-size: 0.85rem;
+            color: var(--text-3);
+            line-height: 1.6;
+            margin-bottom: 16px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .card-price::before {
+            content: '¥';
+            font-size: 0.8em;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+
+        .add-button {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 300;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(255, 107, 138, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .add-button:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 6px 20px rgba(255, 107, 138, 0.5);
+        }
+
+        .add-button:active {
+            transform: scale(0.95) rotate(90deg);
+        }
+
+        .add-button.plus-effect::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: white;
+            animation: ripple 0.6s ease-out;
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 28px;
+            position: relative;
+        }
+
+        .cart-sidebar {
+            display: block;
+        }
+
+        .cart-panel {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            padding: 24px;
+            position: sticky;
+            top: 20px;
+        }
+
+        .cart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--border-light);
+        }
+
+        .cart-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .cart-icon {
+            font-size: 1.4rem;
+        }
+
+        .cart-count-badge {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            min-width: 28px;
+            height: 28px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0 8px;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-3);
+        }
+
+        .cart-empty-icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+            opacity: 0.4;
+        }
+
+        .cart-empty-text {
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+            color: var(--text-2);
+        }
+
+        .cart-empty-subtext {
+            font-size: 0.8rem;
+            color: var(--text-3);
+        }
+
+        .cart-items {
+            max-height: 360px;
+            overflow-y: auto;
+            margin-bottom: 16px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary-light) transparent;
+        }
+
+        .cart-items::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .cart-items::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .cart-items::-webkit-scrollbar-thumb {
+            background: var(--primary-light);
+            border-radius: 2px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f8f9fa;
+            transition: all 0.3s ease;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item:hover {
+            background: #fff8f9;
+            margin: 0 -8px;
+            padding-left: 8px;
+            padding-right: 8px;
+            border-radius: 8px;
+        }
+
+        .cart-item-image {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            object-fit: cover;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .cart-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+            color: var(--text-1);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cart-item-price {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff8f9;
+            padding: 4px;
+            border-radius: 20px;
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: none;
+            background: white;
+            color: var(--primary);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        .qty-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .qty-btn:active {
+            transform: scale(0.95);
+        }
+
+        .qty-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .qty-btn:disabled:hover {
+            background: white;
+            color: var(--primary);
+            transform: none;
+        }
+
+        .qty-value {
+            min-width: 28px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-1);
+        }
+
+        .cart-summary {
+            padding-top: 16px;
+            border-top: 2px solid var(--border-light);
+            margin-bottom: 16px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .summary-label {
+            color: var(--text-2);
+        }
+
+        .summary-value {
+            font-weight: 600;
+            color: var(--text-1);
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--border-light);
+        }
+
+        .total-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-1);
+        }
+
+        .total-amount {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .total-amount::before {
+            content: '¥';
+            font-size: 0.6em;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            font-size: 1.05rem;
+            font-weight: 600;
+            font-family: 'Noto Serif SC', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 6px 20px rgba(255, 107, 138, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .checkout-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .checkout-btn:hover::before {
+            left: 100%;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 138, 0.45);
+        }
+
+        .checkout-btn:active {
+            transform: translateY(0);
+        }
+
+        .checkout-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .mobile-cart-fab {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 90;
+        }
+
+        .fab-btn {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 107, 138, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .fab-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(255, 107, 138, 0.5);
+        }
+
+        .fab-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: #ff6b6b;
+            color: white;
+            min-width: 24px;
+            height: 24px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 6px;
+            border: 2px solid white;
+        }
+
+        .mobile-cart-drawer {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--card-bg);
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+            z-index: 200;
+            max-height: 85vh;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 -10px 40px rgba(0,0,0,0.15);
+        }
+
+        .mobile-cart-drawer.open {
+            transform: translateY(0);
+        }
+
+        .drawer-handle {
+            width: 50px;
+            height: 5px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            margin: 12px auto;
+        }
+
+        .drawer-content {
+            padding: 0 20px 20px;
+            max-height: calc(85vh - 50px);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0 20px;
+            border-bottom: 2px solid var(--border-light);
+            margin-bottom: 16px;
+        }
+
+        .drawer-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .drawer-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: #f0f0f0;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .drawer-close:hover {
+            background: #e0e0e0;
+        }
+
+        .drawer-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 150;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .drawer-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .toast {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(10px);
+            padding: 14px 24px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, visibility 0.3s ease;
+            border-left: 4px solid var(--primary);
+            font-weight: 500;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .toast-icon {
+            font-size: 1.2rem;
+        }
+
+        .connection-status {
+            position: fixed;
+            bottom: 120px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            font-size: 0.8rem;
+            z-index: 900;
+            transition: all 0.3s ease;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #00b894;
+            box-shadow: 0 0 8px rgba(0, 184, 148, 0.5);
+        }
+
+        @media (max-width: 640px) {
+            .connection-status {
+                bottom: 100px;
+                right: 12px;
+                padding: 6px 12px;
+                font-size: 0.75rem;
+            }
+        }
+
+        .order-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 300;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .order-modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .order-modal-content {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            max-width: 420px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .order-modal.show .order-modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .order-modal-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 24px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .order-modal-title {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+        }
+
+        .order-modal-subtitle {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .order-modal-body {
+            padding: 24px;
+        }
+
+        .order-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .order-list-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-item-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .order-item-img {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .order-item-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 2px;
+        }
+
+        .order-item-qty {
+            font-size: 0.8rem;
+            color: var(--text-3);
+        }
+
+        .order-item-price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        .order-total-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px dashed var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .order-total-label {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .order-total-amount {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .order-note {
+            margin-top: 20px;
+            padding: 16px;
+            background: #fff8f9;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-2);
+            line-height: 1.8;
+        }
+
+        .order-modal-footer {
+            padding: 0 24px 24px;
+        }
+
+        .close-modal-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: var(--radius-sm);
+            background: #f0f0f0;
+            color: var(--text-1);
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'Noto Serif SC', sans-serif;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .close-modal-btn:hover {
+            background: #e0e0e0;
+        }
+
+        @media (max-width: 900px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-sidebar {
+                display: none;
+            }
+
+            .mobile-cart-fab {
+                display: block;
+            }
+
+            .mobile-cart-drawer {
+                display: block;
+            }
+
+            .drawer-overlay {
+                display: block;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .app-container {
+                padding: 0 12px;
+                padding-bottom: 100px;
+            }
+
+            header {
+                padding: 36px 20px 32px;
+                margin-left: -12px;
+                margin-right: -12px;
+                border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+            }
+
+            header h1 {
+                font-size: 1.7rem;
+            }
+
+            header p {
+                font-size: 0.85rem;
+            }
+
+            .header-icon {
+                font-size: 36px;
+            }
+
+            .tab-nav {
+                gap: 8px;
+                margin-bottom: 20px;
+            }
+
+            .tab-btn {
+                padding: 12px 16px;
+                font-size: 0.9rem;
+                border-radius: var(--radius-md);
+            }
+
+            .tab-btn span {
+                font-size: 1.1em;
+            }
+
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .card-image-wrapper {
+                height: 130px;
+            }
+
+            .card-content {
+                padding: 12px;
+            }
+
+            .card-title {
+                font-size: 0.95rem;
+                margin-bottom: 6px;
+            }
+
+            .card-desc {
+                font-size: 0.75rem;
+                margin-bottom: 12px;
+                -webkit-line-clamp: 2;
+            }
+
+            .card-price {
+                font-size: 1.1rem;
+            }
+
+            .add-button {
+                width: 36px;
+                height: 36px;
+                font-size: 1.2rem;
+            }
+
+            .card-badge {
+                top: 8px;
+                left: 8px;
+                padding: 4px 10px;
+                font-size: 0.7rem;
+            }
+
+            .category-chip {
+                padding: 8px 16px;
+                font-size: 0.82rem;
+            }
+
+            .section-title {
+                font-size: 1.05rem;
+            }
+
+            .fab-btn {
+                width: 58px;
+                height: 58px;
+                font-size: 1.5rem;
+            }
+
+            .mobile-cart-fab {
+                bottom: 16px;
+                right: 16px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card-image-wrapper {
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="hearts"></div>
+
+    <div class="app-container">
+        <header>
+            <div class="header-content">
+                <div class="header-icon">💖</div>
+                <h1>亲爱的，今晚想吃什么？</h1>
+                <p>为你准备了爱心家常菜 · 特调鸡尾酒</p>
+            </div>
+        </header>
+
+        <div class="tab-nav">
+            <button class="tab-btn active" data-tab="food">
+                <span>🍳</span>
+                家常菜
+            </button>
+            <button class="tab-btn" data-tab="drinks">
+                <span>🍸</span>
+                特调酒
+            </button>
+        </div>
+
+        <div class="main-layout">
+            <div class="menu-content">
+                <div id="food-section" class="menu-section active">
+                    <div class="category-section">
+                        <div class="section-title">菜系分类</div>
+                        <div class="category-scroll" id="food-categories">
+                            <button class="category-chip active" data-category="all">全部</button>
+                            <button class="category-chip" data-category="vegetable">🥬 素菜</button>
+                            <button class="category-chip" data-category="meat">🍖 荤菜</button>
+                            <button class="category-chip" data-category="seafood">🦐 海鲜</button>
+                            <button class="category-chip" data-category="soup">🍲 汤品</button>
+                            <button class="category-chip" data-category="staple">🍚 主食</button>
+                        </div>
+                    </div>
+                    <div class="menu-grid" id="food-grid"></div>
+                </div>
+
+                <div id="drinks-section" class="menu-section">
+                    <div class="category-section">
+                        <div class="section-title">酒品分类</div>
+                        <div class="category-scroll" id="drink-categories">
+                            <button class="category-chip active" data-category="all">全部</button>
+                            <button class="category-chip" data-category="classic">🍹 经典款</button>
+                            <button class="category-chip" data-category="fruit">🍓 水果系</button>
+                            <button class="category-chip" data-category="sweet">🍫 甜蜜系</button>
+                            <button class="category-chip" data-category="mocktail">🥤 无酒精</button>
+                        </div>
+                    </div>
+                    <div class="menu-grid" id="drinks-grid"></div>
+                </div>
+            </div>
+
+            <div class="cart-sidebar">
+                <div class="cart-panel">
+                    <div class="cart-header">
+                        <div class="cart-title">
+                            <span class="cart-icon">🛒</span>
+                            你的订单
+                        </div>
+                        <div class="cart-count-badge" id="cart-count">0</div>
+                    </div>
+
+                    <div class="cart-items" id="cart-items">
+                        <div class="cart-empty">
+                            <div class="cart-empty-icon">🍽️</div>
+                            <div class="cart-empty-text">还没有点菜哦~</div>
+                            <div class="cart-empty-subtext">快去看看有什么好吃的吧！</div>
+                        </div>
+                    </div>
+
+                    <div class="cart-summary" id="cart-summary" style="display: none;">
+                        <div class="summary-row">
+                            <span class="summary-label">菜品数量</span>
+                            <span class="summary-value" id="cart-item-count">0 份</span>
+                        </div>
+                        <div class="summary-total">
+                            <span class="total-label">合计金额</span>
+                            <span class="total-amount" id="cart-total">0</span>
+                        </div>
+                    </div>
+
+                    <button class="checkout-btn" id="checkout-btn" disabled>
+                        <span>📝</span>
+                        确认订单
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mobile-cart-fab" id="mobile-fab">
+        <button class="fab-btn" onclick="toggleDrawer()">
+            🛒
+            <div class="fab-badge" id="fab-badge">0</div>
+        </button>
+    </div>
+
+    <div class="drawer-overlay" id="drawer-overlay" onclick="toggleDrawer()"></div>
+
+    <div class="mobile-cart-drawer" id="mobile-drawer">
+        <div class="drawer-handle"></div>
+        <div class="drawer-content">
+            <div class="drawer-header">
+                <div class="drawer-title">
+                    🛒 你的订单
+                    <span class="cart-count-badge" id="drawer-count">0</span>
+                </div>
+                <button class="drawer-close" onclick="toggleDrawer()">✕</button>
+            </div>
+
+            <div class="cart-items" id="drawer-items">
+                <div class="cart-empty">
+                    <div class="cart-empty-icon">🍽️</div>
+                    <div class="cart-empty-text">还没有点菜哦~</div>
+                    <div class="cart-empty-subtext">快去看看有什么好吃的吧！</div>
+                </div>
+            </div>
+
+            <div class="cart-summary" id="drawer-summary" style="display: none;">
+                <div class="summary-row">
+                    <span class="summary-label">菜品数量</span>
+                    <span class="summary-value" id="drawer-item-count">0 份</span>
+                </div>
+                <div class="summary-total">
+                    <span class="total-label">合计金额</span>
+                    <span class="total-amount" id="drawer-total">0</span>
+                </div>
+            </div>
+
+            <button class="checkout-btn" id="drawer-checkout-btn" disabled style="margin-top: 16px;">
+                <span>📝</span>
+                确认订单
+            </button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">
+        <span class="toast-icon">✨</span>
+        <span id="toast-message">已添加到订单</span>
+    </div>
+
+    <div class="connection-status" id="connection-status">
+        <div class="status-dot"></div>
+        <span id="status-text">📱 本地保存</span>
+    </div>
+
+    <div class="order-modal" id="order-modal">
+        <div class="order-modal-content">
+            <div class="order-modal-header">
+                <div class="order-modal-title">❤️ 亲爱的订单</div>
+                <div class="order-modal-subtitle">谢谢你的点单，我马上为你准备~</div>
+            </div>
+            <div class="order-modal-body">
+                <div id="order-list"></div>
+                <div class="order-total-section">
+                    <span class="order-total-label">合计金额</span>
+                    <span class="order-total-amount" id="order-total">¥0</span>
+                </div>
+                <div class="order-note">
+                    💕 爱就是在一起，吃好多好多顿饭 💕<br>
+                    谢谢你选择我做你的专属大厨~
+                </div>
+            </div>
+            <div class="order-modal-footer">
+                <button class="close-modal-btn" onclick="closeOrderModal()">知道啦 😊</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const foodItems = [
+            { id: 1, name: '红烧肉', desc: '精选五花肉，慢炖入味，肥而不腻，入口即化', price: 48, category: 'meat', hot: true, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20braised%20pork%20belly%20hong%20shao%20rou%20delicious%20food%20photography%20dark%20sauce%20glistening&image_size=square_hd' },
+            { id: 2, name: '糖醋排骨', desc: '酸甜可口，外酥里嫩，经典开胃下饭菜', price: 42, category: 'meat', hot: true, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20sweet%20and%20sour%20pork%20ribs%20tang%20cu%20pai%20gu%20delicious%20food%20photography%20glazed&image_size=square_hd' },
+            { id: 3, name: '蒜蓉西兰花', desc: '清脆爽口，营养丰富，清淡健康', price: 22, category: 'vegetable', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20garlic%20broccoli%20vegetable%20dish%20delicious%20food%20photography%20green%20fresh&image_size=square_hd' },
+            { id: 4, name: '清蒸鲈鱼', desc: '新鲜鲈鱼，清蒸保留原汁原味，鲜嫩无比', price: 68, category: 'seafood', hot: true, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20steamed%20sea%20bass%20fish%20qing%20zheng%20lu%20yu%20delicious%20food%20photography%20scallion%20ginger&image_size=square_hd' },
+            { id: 5, name: '番茄炒蛋', desc: '家常经典，酸甜开胃，下饭神器', price: 18, category: 'vegetable', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20tomato%20scrambled%20eggs%20fan%20qie%20chao%20dan%20delicious%20food%20photography%20colorful&image_size=square_hd' },
+            { id: 6, name: '麻婆豆腐', desc: '麻辣鲜香，嫩滑入味，川菜经典', price: 26, category: 'vegetable', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20mapo%20tofu%20spicy%20sichuan%20dish%20delicious%20food%20photography%20red%20chili%20minced%20pork&image_size=square_hd' },
+            { id: 7, name: '可乐鸡翅', desc: '可乐入味，香甜软糯，色泽诱人', price: 38, category: 'meat', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20cola%20chicken%20wings%20ke%20le%20ji%20chi%20delicious%20food%20photography%20brown%20glazed&image_size=square_hd' },
+            { id: 8, name: '宫保鸡丁', desc: '鸡肉嫩滑，花生酥脆，微辣开胃', price: 36, category: 'meat', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20kung%20pao%20chicken%20gong%20bao%20ji%20ding%20delicious%20food%20photography%20peanuts%20dried%20chili&image_size=square_hd' },
+            { id: 9, name: '酸辣土豆丝', desc: '酸辣爽脆，快手家常菜，下饭必备', price: 16, category: 'vegetable', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20sour%20spicy%20shredded%20potato%20suan%20la%20tu%20dou%20si%20delicious%20food%20photography%20crisp&image_size=square_hd' },
+            { id: 10, name: '虾仁炒蛋', desc: '鲜嫩虾仁配滑蛋，营养美味', price: 32, category: 'seafood', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20shrimp%20scrambled%20eggs%20xia%20ren%20chao%20dan%20delicious%20food%20photography%20fluffy%20golden&image_size=square_hd' },
+            { id: 11, name: '玉米排骨汤', desc: '清甜玉米配排骨，暖胃暖心', price: 45, category: 'soup', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20corn%20pork%20rib%20soup%20yu%20mi%20pai%20gu%20tang%20delicious%20food%20photography%20clear%20broth&image_size=square_hd' },
+            { id: 12, name: '扬州炒饭', desc: '粒粒分明，配料丰富，经典主食', price: 28, category: 'staple', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20yangzhou%20fried%20rice%20yang%20zhou%20chao%20fan%20delicious%20food%20photography%20egg%20shrimp%20ham&image_size=square_hd' },
+            { id: 13, name: '炸酱面', desc: '浓郁炸酱配手工面，北方经典', price: 22, category: 'staple', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20zhajiang%20noodles%20zha%20jiang%20mian%20delicious%20food%20photography%20black%20bean%20sauce%20cucumber&image_size=square_hd' },
+            { id: 14, name: '蒜蓉粉丝蒸扇贝', desc: '新鲜扇贝配粉丝，蒜香四溢', price: 58, category: 'seafood', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20steamed%20scallops%20with%20garlic%20and%20vermicelli%20delicious%20food%20photography%20seafood&image_size=square_hd' },
+            { id: 15, name: '冬瓜海带排骨汤', desc: '清热解暑，鲜而不腻，营养丰富', price: 40, category: 'soup', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20winter%20melon%20kelp%20pork%20rib%20soup%20delicious%20food%20photography%20light%20healthy&image_size=square_hd' },
+            { id: 16, name: '干煸四季豆', desc: '香脆入味，微微辣，下饭好菜', price: 24, category: 'vegetable', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20dry%20fried%20string%20beans%20gan%20bian%20si%20ji%20dou%20delicious%20food%20photography%20spicy%20minced%20pork&image_size=square_hd' }
+        ];
+
+        const drinkItems = [
+            { id: 101, name: '莫吉托', desc: '清新薄荷配青柠，夏日清凉首选', price: 38, category: 'classic', hot: true, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mojito%20cocktail%20with%20mint%20and%20lime%20fresh%20summer%20drink%20high%20ball%20glass%20ice%20bartender&image_size=square_hd' },
+            { id: 102, name: '玛格丽特', desc: '龙舌兰配橙皮利口酒，经典口感', price: 42, category: 'classic', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Margarita%20cocktail%20with%20salt%20rim%20tequila%20classic%20drink%20martini%20glass%20lime&image_size=square_hd' },
+            { id: 103, name: '大都会', desc: '伏特加配蔓越莓，优雅粉红', price: 40, category: 'classic', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Cosmopolitan%20cocktail%20pink%20elegant%20vodka%20cranberry%20martini%20glass%20luxury%20bar&image_size=square_hd' },
+            { id: 104, name: '长岛冰茶', desc: '多种烈酒混合，口感丰富层次分明', price: 45, category: 'classic', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Long%20Island%20Iced%20Tea%20cocktail%20multiple%20spirits%20mixed%20drink%20high%20ball%20glass%20lemon&image_size=square_hd' },
+            { id: 105, name: '草莓Daiquiri', desc: '新鲜草莓配朗姆酒，甜蜜果香', price: 36, category: 'fruit', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Strawberry%20Daiquiri%20cocktail%20pink%20fresh%20strawberry%20rum%20frozen%20garnish&image_size=square_hd' },
+            { id: 106, name: '芒果玛格丽特', desc: '香甜芒果配龙舌兰，热带风情', price: 40, category: 'fruit', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mango%20Margarita%20cocktail%20tropical%20mango%20tequila%20yellow%20orange%20garnish&image_size=square_hd' },
+            { id: 107, name: '西瓜清凉特调', desc: '清爽西瓜配伏特加，解暑佳品', price: 35, category: 'fruit', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Watermelon%20vodka%20cocktail%20fresh%20summer%20drink%20red%20juicy%20garnish%20mint&image_size=square_hd' },
+            { id: 108, name: '蜜桃乌龙特调', desc: '蜜桃香甜配乌龙茶，茶香酒香融合', price: 38, category: 'fruit', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Peach%20oolong%20tea%20cocktail%20elegant%20asian%20style%20light%20pink%20peach%20garnish&image_size=square_hd' },
+            { id: 109, name: '白俄罗斯', desc: '伏特加配咖啡力娇酒，浓郁香甜', price: 42, category: 'sweet', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=White%20Russian%20cocktail%20vodka%20coffee%20liqueur%20creamy%20old%20fashioned%20glass&image_size=square_hd' },
+            { id: 110, name: '巧克力马天尼', desc: '巧克力利口酒配伏特加，甜蜜丝滑', price: 45, category: 'sweet', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chocolate%20Martini%20cocktail%20rich%20chocolate%20vodka%20elegant%20martini%20glass%20cocoa&image_size=square_hd' },
+            { id: 111, name: '香蕉Daiquiri', desc: '香甜香蕉配朗姆酒，顺滑口感', price: 36, category: 'sweet', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Banana%20Daiquiri%20cocktail%20creamy%20sweet%20rum%20yellow%20banana%20garnish&image_size=square_hd' },
+            { id: 112, name: '蜂蜜柚子气泡', desc: '无酒精，蜂蜜柚子配气泡水', price: 28, category: 'mocktail', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Honey%20grapefruit%20sparkling%20water%20non%20alcoholic%20drink%20refreshing%20citrus%20honey&image_size=square_hd' },
+            { id: 113, name: '荔枝苏打', desc: '无酒精，新鲜荔枝配苏打水', price: 26, category: 'mocktail', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Lychee%20soda%20drink%20fresh%20fruit%20non%20alcoholic%20pink%20bubbly%20summer&image_size=square_hd' },
+            { id: 114, name: '百香果柠檬茶', desc: '无酒精，百香果配柠檬，酸甜清爽', price: 28, category: 'mocktail', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Passion%20fruit%20lemon%20tea%20non%20alcoholic%20fresh%20drink%20yellow%20refreshing&image_size=square_hd' },
+            { id: 115, name: '粉红佳人', desc: '金酒配石榴汁，浪漫粉色', price: 40, category: 'classic', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Pink%20Lady%20cocktail%20romantic%20pink%20gin%20grenadine%20elegant%20martini%20glass%20cherry&image_size=square_hd' },
+            { id: 116, name: '蓝莓爆珠气泡酒', desc: '蓝莓利口酒配气泡酒，口感丰富', price: 42, category: 'fruit', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Blueberry%20sparkling%20wine%20cocktail%20bubbly%20purple%20blueberry%20champagne%20flute&image_size=square_hd' }
+        ];
+
+        let cart = [];
+
+        function saveCartToStorage() {
+            try {
+                localStorage.setItem('love_kitchen_cart', JSON.stringify(cart));
+            } catch (e) {
+                console.error('Failed to save cart:', e);
+            }
+        }
+
+        function loadCartFromStorage() {
+            try {
+                const saved = localStorage.getItem('love_kitchen_cart');
+                if (saved) {
+                    cart = JSON.parse(saved);
+                    updateCart();
+                }
+            } catch (e) {
+                console.error('Failed to load cart:', e);
+                cart = [];
+            }
+        }
+
+        function createFloatingHearts() {
+            const hearts = ['💕', '💗', '💖', '💝', '🌸', '✨'];
+            const container = document.getElementById('hearts');
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                heart.style.animationDelay = Math.random() * 10 + 's';
+                heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        function createMenuCard(item) {
+            const isHot = item.hot ? `<div class="card-hot" style="display:block;">🔥 人气</div>` : '';
+            return `
+                <div class="food-card" onclick="addToCart(${item.id}, '${item.id < 100 ? 'food' : 'drinks'}'); rippleEffect(this);">
+                    <div class="card-image-wrapper">
+                        <img src="${item.image}" alt="${item.name}" class="card-image" loading="lazy">
+                        <div class="card-image-overlay"></div>
+                        <span class="card-badge">${getCategoryName(item.category, item.id < 100 ? 'food' : 'drinks')}</span>
+                        ${isHot}
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">${item.name}</h3>
+                        <p class="card-desc">${item.desc}</p>
+                        <div class="card-footer">
+                            <span class="card-price">${item.price}</span>
+                            <button class="add-button" onclick="event.stopPropagation(); addToCart(${item.id}, '${item.id < 100 ? 'food' : 'drinks'}'); rippleEffect(this);">+</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function rippleEffect(el) {
+            el.classList.add('plus-effect');
+            setTimeout(() => el.classList.remove('plus-effect'), 600);
+        }
+
+        function getCategoryName(category, type) {
+            const foodCategories = {
+                vegetable: '素菜',
+                meat: '荤菜',
+                seafood: '海鲜',
+                soup: '汤品',
+                staple: '主食'
+            };
+            const drinkCategories = {
+                classic: '经典款',
+                fruit: '水果系',
+                sweet: '甜蜜系',
+                mocktail: '无酒精'
+            };
+            return type === 'food' ? foodCategories[category] || category : drinkCategories[category] || category;
+        }
+
+        function renderMenu(items, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = items.map(createMenuCard).join('');
+        }
+
+        function filterMenu(type, category) {
+            const items = type === 'food' ? foodItems : drinkItems;
+            const filtered = category === 'all' ? items : items.filter(item => item.category === category);
+            renderMenu(filtered, type === 'food' ? 'food-grid' : 'drinks-grid');
+        }
+
+        function addToCart(itemId, type) {
+            const items = type === 'food' ? foodItems : drinkItems;
+            const item = items.find(i => i.id === itemId);
+            
+            const existingItem = cart.find(c => c.id === itemId);
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...item, quantity: 1 });
+            }
+
+            updateCart();
+            saveCartToStorage();
+            showToast(`已添加「${item.name}」`);
+        }
+
+        function removeFromCart(itemId) {
+            const index = cart.findIndex(c => c.id === itemId);
+            if (index > -1) {
+                const item = cart[index];
+                if (item.quantity > 1) {
+                    item.quantity--;
+                } else {
+                    cart.splice(index, 1);
+                }
+                updateCart();
+                saveCartToStorage();
+            }
+        }
+
+        function updateCart() {
+            const totalQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalAmount = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+            const cartCount = cart.length;
+
+            const emptyHtml = `
+                <div class="cart-empty">
+                    <div class="cart-empty-icon">🍽️</div>
+                    <div class="cart-empty-text">还没有点菜哦~</div>
+                    <div class="cart-empty-subtext">快去看看有什么好吃的吧！</div>
+                </div>
+            `;
+
+            const itemsHtml = cart.map(item => `
+                <div class="cart-item">
+                    <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">¥${item.price} / 份</div>
+                    </div>
+                    <div class="quantity-controls">
+                        <button class="qty-btn" onclick="event.stopPropagation(); removeFromCart(${item.id});">−</button>
+                        <span class="qty-value">${item.quantity}</span>
+                        <button class="qty-btn" onclick="event.stopPropagation(); addToCart(${item.id}, '${item.id < 100 ? 'food' : 'drinks'}');">+</button>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('cart-items').innerHTML = cart.length === 0 ? emptyHtml : itemsHtml;
+            document.getElementById('drawer-items').innerHTML = cart.length === 0 ? emptyHtml : itemsHtml;
+
+            const summaryDisplay = cart.length === 0 ? 'none' : 'block';
+            document.getElementById('cart-summary').style.display = summaryDisplay;
+            document.getElementById('drawer-summary').style.display = summaryDisplay;
+
+            document.getElementById('cart-count').textContent = cartCount;
+            document.getElementById('drawer-count').textContent = cartCount;
+            document.getElementById('fab-badge').textContent = cartCount;
+            document.getElementById('cart-item-count').textContent = `${totalQuantity} 份`;
+            document.getElementById('drawer-item-count').textContent = `${totalQuantity} 份`;
+            document.getElementById('cart-total').textContent = totalAmount;
+            document.getElementById('drawer-total').textContent = totalAmount;
+
+            const checkoutBtn = document.getElementById('checkout-btn');
+            const drawerCheckoutBtn = document.getElementById('drawer-checkout-btn');
+            checkoutBtn.disabled = cart.length === 0;
+            drawerCheckoutBtn.disabled = cart.length === 0;
+
+            const fab = document.getElementById('mobile-fab');
+            if (cart.length > 0) {
+                fab.style.display = 'block';
+            } else {
+                fab.style.display = 'none';
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.menu-section').forEach(section => section.classList.remove('active'));
+            
+            event.currentTarget.classList.add('active');
+            document.getElementById(`${tab}-section`).classList.add('active');
+        }
+
+        function toggleDrawer() {
+            const drawer = document.getElementById('mobile-drawer');
+            const overlay = document.getElementById('drawer-overlay');
+            drawer.classList.toggle('open');
+            overlay.classList.toggle('show');
+            document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : '';
+        }
+
+        function showOrderModal() {
+            const modal = document.getElementById('order-modal');
+            const orderList = document.getElementById('order-list');
+            const orderTotal = document.getElementById('order-total');
+
+            const totalAmount = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+            orderList.innerHTML = cart.map(item => `
+                <div class="order-list-item">
+                    <div class="order-item-info">
+                        <img src="${item.image}" alt="${item.name}" class="order-item-img">
+                        <div>
+                            <div class="order-item-name">${item.name}</div>
+                            <div class="order-item-qty">x ${item.quantity} 份</div>
+                        </div>
+                    </div>
+                    <div class="order-item-price">¥${item.price * item.quantity}</div>
+                </div>
+            `).join('');
+
+            orderTotal.textContent = `¥${totalAmount}`;
+            modal.classList.add('show');
+        }
+
+        function closeOrderModal() {
+            const modal = document.getElementById('order-modal');
+            modal.classList.remove('show');
+        }
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                switchTab(btn.dataset.tab);
+            });
+        });
+
+        document.getElementById('food-categories').addEventListener('click', (e) => {
+            if (e.target.classList.contains('category-chip')) {
+                document.querySelectorAll('#food-categories .category-chip').forEach(btn => btn.classList.remove('active'));
+                e.target.classList.add('active');
+                filterMenu('food', e.target.dataset.category);
+            }
+        });
+
+        document.getElementById('drink-categories').addEventListener('click', (e) => {
+            if (e.target.classList.contains('category-chip')) {
+                document.querySelectorAll('#drink-categories .category-chip').forEach(btn => btn.classList.remove('active'));
+                e.target.classList.add('active');
+                filterMenu('drinks', e.target.dataset.category);
+            }
+        });
+
+        document.getElementById('checkout-btn').addEventListener('click', () => {
+            if (cart.length > 0) {
+                showOrderModal();
+            }
+        });
+
+        document.getElementById('drawer-checkout-btn').addEventListener('click', () => {
+            if (cart.length > 0) {
+                toggleDrawer();
+                setTimeout(showOrderModal, 300);
+            }
+        });
+
+        function clearCart() {
+            cart = [];
+            updateCart();
+            saveCartToStorage();
+        }
+
+        document.getElementById('order-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'order-modal') {
+                closeOrderModal();
+            }
+        });
+
+        loadCartFromStorage();
+        createFloatingHearts();
+        renderMenu(foodItems, 'food-grid');
+        renderMenu(drinkItems, 'drinks-grid');
+    </script>
+</body>
+</html>
