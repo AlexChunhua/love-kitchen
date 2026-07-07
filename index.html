@@ -243,6 +243,8 @@
 
         .category-section {
             margin-bottom: 20px;
+            overflow-x: hidden;
+            position: relative;
         }
 
         .section-title {
@@ -253,6 +255,8 @@
             align-items: center;
             gap: 10px;
             color: var(--text-1);
+            position: relative;
+            z-index: 1;
         }
 
         .section-title::before {
@@ -274,6 +278,12 @@
             -webkit-overflow-scrolling: touch;
             touch-action: pan-x;
             min-width: 0;
+            -webkit-tap-highlight-color: transparent;
+            cursor: grab;
+        }
+
+        .category-scroll:active {
+            cursor: grabbing;
         }
 
         .category-scroll::-webkit-scrollbar {
@@ -1782,21 +1792,40 @@
             });
         });
 
-        document.getElementById('food-categories').addEventListener('click', (e) => {
-            if (e.target.classList.contains('category-chip')) {
-                document.querySelectorAll('#food-categories .category-chip').forEach(btn => btn.classList.remove('active'));
-                e.target.classList.add('active');
-                filterMenu('food', e.target.dataset.category);
-            }
-        });
+        function setupCategoryScroll(containerId) {
+            const container = document.getElementById(containerId);
+            let startX = 0;
+            let isScrolling = false;
 
-        document.getElementById('drink-categories').addEventListener('click', (e) => {
-            if (e.target.classList.contains('category-chip')) {
-                document.querySelectorAll('#drink-categories .category-chip').forEach(btn => btn.classList.remove('active'));
-                e.target.classList.add('active');
-                filterMenu('drinks', e.target.dataset.category);
-            }
-        });
+            container.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+                isScrolling = false;
+            }, { passive: true });
+
+            container.addEventListener('touchmove', (e) => {
+                const currentX = e.touches[0].clientX;
+                if (Math.abs(currentX - startX) > 5) {
+                    isScrolling = true;
+                }
+            }, { passive: true });
+
+            container.addEventListener('click', (e) => {
+                if (isScrolling) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return;
+                }
+                if (e.target.classList.contains('category-chip')) {
+                    const type = containerId === 'food-categories' ? 'food' : 'drinks';
+                    document.querySelectorAll(`#${containerId} .category-chip`).forEach(btn => btn.classList.remove('active'));
+                    e.target.classList.add('active');
+                    filterMenu(type, e.target.dataset.category);
+                }
+            });
+        }
+
+        setupCategoryScroll('food-categories');
+        setupCategoryScroll('drink-categories');
 
         document.getElementById('checkout-btn').addEventListener('click', () => {
             if (cart.length > 0) {
